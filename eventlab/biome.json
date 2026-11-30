@@ -40,7 +40,8 @@
                   "!#lib/**/*.ts",
                   "!#lib/**/*.svelte",
                   "!#lib/**/*.css",
-                  "!#lib/**/*.svg"
+                  "!#lib/**/*.svg",
+                  "!#lib/paraglide/messages.js"
                 ],
                 "message": "Через #lib импортируйте файл с настоящим расширением: .ts, .svelte, .css или .svg."
               }

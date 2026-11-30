@@ -1,5 +1,6 @@
 <script lang="ts">
 import EventTimeAndPlace from "#lib/features/event/components/EventTimeAndPlace.svelte";
+import { m } from "#lib/paraglide/messages.js";
 import { resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -7,14 +8,14 @@ const { data }: PageProps = $props();
 </script>
 
 <svelte:head>
-  <title>Мероприятия – EventLab</title>
+  <title>{m.catalog_heading()} – EventLab</title>
   <meta
     name="description"
     content="Найдите мероприятие, узнайте, когда и где оно пройдёт, и запишитесь на участие."
   >
 </svelte:head>
 
-<h1>Мероприятия</h1>
+<h1>{m.catalog_heading()}</h1>
 
 {#if data.events.length === 0}
   <p class="notice">Мероприятий пока нет.</p>
