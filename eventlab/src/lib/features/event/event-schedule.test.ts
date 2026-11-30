@@ -9,7 +9,7 @@ describe("formatEventSchedule", () => {
       timeZone: "Asia/Yekaterinburg",
     };
 
-    const formatted = formatEventSchedule(schedule);
+    const formatted = formatEventSchedule(schedule, "ru");
 
     expect(formatted).toEqual("14 ноября 2026 г., 20:00–22:00");
   });
@@ -21,7 +21,7 @@ describe("formatEventSchedule", () => {
       timeZone: "Europe/Moscow",
     };
 
-    const formatted = formatEventSchedule(schedule);
+    const formatted = formatEventSchedule(schedule, "ru");
 
     expect(formatted).toEqual(
       "14 ноября 2026 г. в 18:00 – 15 ноября 2026 г. в 12:00",

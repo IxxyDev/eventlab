@@ -1,4 +1,6 @@
 <script lang="ts">
+import { m } from "#lib/paraglide/messages.js";
+import { getLocale } from "#lib/paraglide/runtime.js";
 import { formatEventSchedule } from "../event-schedule.ts";
 import type { EventDetails } from "../types.ts";
 
@@ -10,8 +12,10 @@ const { event }: Props = $props();
 </script>
 
 <p class="time">
-  <time datetime={event.startsAt}>{formatEventSchedule(event)}</time>
-  по местному времени.
+  {m.event_local_time_label()}
+  <time datetime={event.startsAt}
+    >{formatEventSchedule(event, getLocale())}</time
+  >
 </p>
 <p class="venue">{event.venue}.</p>
 
