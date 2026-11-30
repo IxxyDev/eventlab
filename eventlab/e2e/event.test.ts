@@ -45,6 +45,20 @@ test.describe("server responses", () => {
     });
   }
 
+  test("should declare Arabic as the catalog language on /ar", async ({
+    page,
+  }) => {
+    await page.goto("/ar");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  });
+
+  test("should show the Arabic catalog title on /ar", async ({ page }) => {
+    await page.goto("/ar");
+
+    await expect(page).toHaveTitle("الفعاليات – EventLab");
+  });
+
   test("should include the event title in the document title", async ({
     page,
   }) => {
