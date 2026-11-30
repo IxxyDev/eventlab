@@ -23,6 +23,28 @@ test("should open the selected event from the catalog", async ({ page }) => {
 test.describe("server responses", () => {
   test.use({ javaScriptEnabled: false });
 
+  for (const { path, heading } of [
+    { path: "/", heading: "Events" },
+    { path: "/ru", heading: "Мероприятия" },
+    { path: "/zh", heading: "活动" },
+    { path: "/ar", heading: "الفعاليات" },
+    { path: "/he", heading: "אירועים" },
+  ]) {
+    test(`should render the catalog heading for ${path}`, async ({ page }) => {
+      await page.goto(path);
+
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    });
+  }
+
+  for (const path of ["/ar", "/he"]) {
+    test(`should render ${path} right to left`, async ({ page }) => {
+      await page.goto(path);
+
+      await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    });
+  }
+
   test("should include the event title in the document title", async ({
     page,
   }) => {
