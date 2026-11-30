@@ -1,6 +1,7 @@
 <script lang="ts">
 import EventTimeAndPlace from "#lib/features/event/components/EventTimeAndPlace.svelte";
 import { m } from "#lib/paraglide/messages.js";
+import { localizeHref } from "#lib/paraglide/runtime.js";
 import { resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -24,7 +25,9 @@ const { data }: PageProps = $props();
     {#each data.events as event (event.id)}
       <li class="card">
         <h2 class="title">
-          <a href={resolve("/events/[id]", { id: event.id })}>{event.title}</a>
+          <a href={localizeHref(resolve("/events/[id]", { id: event.id }))}>
+            {event.title}
+          </a>
         </h2>
         <p class="organizer">Организатор: {event.organizationName}</p>
         <EventTimeAndPlace {event} />

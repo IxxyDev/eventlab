@@ -7,6 +7,7 @@ import RegistrationSection from "#lib/features/registration/components/Registrat
 import * as registrationAccess from "#lib/features/registration/registration-access.ts";
 import * as registrationApi from "#lib/features/registration/registration-api.ts";
 import { RegistrationState } from "#lib/features/registration/registration-state.svelte.ts";
+import { localizeHref } from "#lib/paraglide/runtime.js";
 import { asset, resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -39,7 +40,7 @@ const registrationState = new RegistrationState(openedEvent.id, {
   <meta property="og:image:alt" content="Логотип EventLab">
 </svelte:head>
 
-<a href={resolve("/")}>Все мероприятия</a>
+<a href={localizeHref(resolve("/"))}>Все мероприятия</a>
 
 <h1 class="title">{event.title}</h1>
 

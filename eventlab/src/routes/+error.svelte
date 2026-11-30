@@ -1,4 +1,5 @@
 <script lang="ts">
+import { localizeHref } from "#lib/paraglide/runtime.js";
 import { refreshAll } from "$app/navigation";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
@@ -24,7 +25,7 @@ type RetryStatus = "idle" | "retrying" | "failed";
   <title>{title} – EventLab</title>
 </svelte:head>
 
-<a href={resolve("/")}>Все мероприятия</a>
+<a href={localizeHref(resolve("/"))}>Все мероприятия</a>
 
 <h1>{title}</h1>
 

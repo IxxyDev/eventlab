@@ -120,4 +120,43 @@ test.describe("server responses", () => {
 
     expect(response.status()).toEqual(404);
   });
+
+  test("should keep Arabic when opening an event from the catalog", async ({
+    page,
+  }) => {
+    await page.goto("/ar");
+
+    await page
+      .getByRole("link", {
+        name: "Свет на сцене: от пульта до прожектора",
+        exact: true,
+      })
+      .click();
+
+    await expect(page).toHaveURL("/ar/events/stage-lighting");
+  });
+
+  test("should keep Arabic when returning to the catalog from an event", async ({
+    page,
+  }) => {
+    await page.goto("/ar/events/stage-lighting");
+
+    await page
+      .getByRole("link", { name: "Все мероприятия", exact: true })
+      .click();
+
+    await expect(page).toHaveURL("/ar");
+  });
+
+  test("should keep Arabic when returning to the catalog from a missing event", async ({
+    page,
+  }) => {
+    await page.goto("/ar/events/vinyl-mastering");
+
+    await page
+      .getByRole("link", { name: "Все мероприятия", exact: true })
+      .click();
+
+    await expect(page).toHaveURL("/ar");
+  });
 });
