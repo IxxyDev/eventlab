@@ -20,6 +20,24 @@ test("should open the selected event from the catalog", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("should switch the current event from Russian to Arabic", async ({
+  page,
+}) => {
+  await page.goto("/ru/events/stage-lighting?utm_source=telegram");
+
+  await page.getByRole("link", { name: "العربية", exact: true }).click();
+
+  await expect(page).toHaveURL("/ar/events/stage-lighting?utm_source=telegram");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Свет на сцене: от пульта до прожектора",
+      exact: true,
+    }),
+  ).toBeVisible();
+});
+
 test.describe("server responses", () => {
   test.use({ javaScriptEnabled: false });
 
