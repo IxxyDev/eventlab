@@ -13,9 +13,7 @@ describe("EventTimeAndPlace", () => {
     });
 
     await expect
-      .element(
-        page.getByText("14 ноября 2026 г., 18:00–20:00 по местному времени."),
-      )
+      .element(page.getByText(/Local time at the venue:\s*November 14, 2026/))
       .toBeVisible();
   });
 

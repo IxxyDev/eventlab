@@ -35,17 +35,17 @@ describe("RegistrationConfirmation", () => {
     await expect
       .element(confirmation)
       .toHaveTextContent(
-        "Вы зарегистрированы " +
-          "Анна, сервер подтвердил вашу регистрацию. " +
+        "You’re registered " +
+          "Registered name: Анна " +
           "Email: anna@example.com " +
-          "Номер заявки: registration-1",
+          "Registration number: registration-1",
       );
   });
 
   it("should ask to cancel once per click", async () => {
     const onCancel = renderConfirmation();
 
-    await page.getByRole("button", { name: "Отменить регистрацию" }).click();
+    await page.getByRole("button", { name: "Cancel registration" }).click();
 
     expect(onCancel).toHaveBeenCalledOnce();
   });
@@ -53,7 +53,9 @@ describe("RegistrationConfirmation", () => {
   it("should lock the cancel button while cancelling", async () => {
     renderConfirmation({ cancelling: true });
 
-    const button = page.getByRole("button", { name: "Отменяем регистрацию…" });
+    const button = page.getByRole("button", {
+      name: "Cancelling registration…",
+    });
 
     await expect.element(button).toBeDisabled();
   });

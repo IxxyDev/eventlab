@@ -21,7 +21,11 @@ describe("RegistrationSection", () => {
     renderComponent({ registrationOpen: false });
 
     await expect
-      .element(page.getByText("Регистрация закрыта: мероприятие уже началось."))
+      .element(
+        page.getByText(
+          "Registration is closed: the event has already started.",
+        ),
+      )
       .toBeVisible();
   });
 
@@ -29,7 +33,7 @@ describe("RegistrationSection", () => {
     renderComponent({ availableSeats: 0 });
 
     await expect
-      .element(page.getByText("Свободные места закончились. Запись закрыта."))
+      .element(page.getByText("No seats left. Registration is closed."))
       .toBeVisible();
   });
 
@@ -40,9 +44,7 @@ describe("RegistrationSection", () => {
     renderComponent();
 
     await expect
-      .element(
-        page.getByRole("button", { name: "Повторить проверку регистрации" }),
-      )
+      .element(page.getByRole("button", { name: "Check registration again" }))
       .toBeVisible();
   });
 

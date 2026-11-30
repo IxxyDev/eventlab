@@ -17,14 +17,14 @@ describe("Error page", () => {
     renderComponent(404);
 
     await expect
-      .element(page.getByRole("heading", { name: "Страница не найдена" }))
+      .element(page.getByRole("heading", { name: "Page not found" }))
       .toBeVisible();
   });
 
   it("should load the page again on retry", async () => {
     renderComponent(500);
 
-    await page.getByRole("button", { name: "Попробовать снова" }).click();
+    await page.getByRole("button", { name: "Try again" }).click();
 
     expect(vi.mocked(refreshAll).mock.calls).toEqual([[]]);
   });
@@ -33,23 +33,21 @@ describe("Error page", () => {
     vi.mocked(refreshAll).mockReturnValue(new Promise(() => {}));
     renderComponent(500);
 
-    await page.getByRole("button", { name: "Попробовать снова" }).click();
+    await page.getByRole("button", { name: "Try again" }).click();
 
     await expect
-      .element(page.getByRole("button", { name: "Пробуем снова…" }))
+      .element(page.getByRole("button", { name: "Trying again…" }))
       .toBeDisabled();
   });
 
   it("should say that loading failed again after a retry", async () => {
     renderComponent(500);
 
-    await page.getByRole("button", { name: "Попробовать снова" }).click();
+    await page.getByRole("button", { name: "Try again" }).click();
 
     await expect
       .element(
-        page.getByText(
-          "Снова не удалось загрузить страницу. Попробуйте чуть позже.",
-        ),
+        page.getByText("Could not load the page again. Please try later."),
       )
       .toBeVisible();
   });

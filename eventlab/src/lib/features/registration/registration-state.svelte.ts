@@ -1,3 +1,4 @@
+import { m } from "#lib/paraglide/messages.js";
 import { HttpError } from "#lib/shared/api/http.ts";
 import type { RegistrationAccess } from "./registration-access.ts";
 import {
@@ -7,7 +8,6 @@ import {
 import {
   describeRegistrationError,
   isRegistrationRejection,
-  registrationErrorMessages,
 } from "./registration-errors.ts";
 import type {
   Registration,
@@ -83,7 +83,7 @@ export class RegistrationState {
     const email = request.email.trim();
 
     if (!name || !email) {
-      this.registrationError = registrationErrorMessages.REQUIRED_FIELDS;
+      this.registrationError = m.registration_required_fields();
       return;
     }
 
@@ -113,9 +113,7 @@ export class RegistrationState {
       try {
         this.#accessStore.saveRegistrationAccess(this.#eventId, access);
       } catch {
-        this.storageWarning =
-          "Регистрация создана, но браузер не сохранил ключ доступа. " +
-          "После обновления страницы автоматическое восстановление не сработает.";
+        this.storageWarning = m.registration_access_not_saved();
       }
 
       await this.#event.refresh();
@@ -149,21 +147,17 @@ export class RegistrationState {
     const access = this.#access;
     this.cancelling = true;
     this.cancelError = "";
-    let notice = "Регистрация отменена.";
+    let notice = m.registration_canceled();
 
     try {
       await this.#api.cancelRegistration(access.id, access.accessToken);
     } catch (error) {
       if (!(error instanceof HttpError && error.status === 404)) {
         console.error("Ошибка отмены регистрации", error);
-        this.cancelError =
-          "Не удалось получить ответ сервера, поэтому неизвестно, отменена ли заявка. " +
-          "Нажмите «Отменить регистрацию» ещё раз.";
+        this.cancelError = m.registration_cancel_outcome_unknown();
         return;
       }
-      notice =
-        "Заявка уже недоступна: возможно, ее отменили раньше. " +
-        "Сохраненный ключ удален.";
+      notice = m.registration_already_unavailable();
     } finally {
       this.cancelling = false;
     }
@@ -176,9 +170,7 @@ export class RegistrationState {
     try {
       this.#accessStore.clearRegistrationAccess(this.#eventId);
     } catch {
-      this.storageWarning =
-        "Регистрация отменена, но браузер не удалил сохранённый ключ. " +
-        "Он больше не действует.";
+      this.storageWarning = m.registration_access_not_removed();
     }
 
     await this.#event.refresh();
@@ -206,9 +198,7 @@ export class RegistrationState {
           this.#accessStore.clearRegistrationAccess(this.#eventId);
           this.registration = null;
           this.#access = null;
-          this.storageWarning =
-            "Сохранённая заявка недоступна: " +
-            "она отсутствует или ключ больше не подходит.";
+          this.storageWarning = m.registration_saved_unavailable();
           this.restoreState = { status: "ready" };
           return;
         }
@@ -220,8 +210,7 @@ export class RegistrationState {
     } catch {
       this.restoreState = {
         status: "error",
-        message:
-          "Не удалось восстановить регистрацию. Сохраненный ключ не удален.",
+        message: m.registration_restore_failed(),
       };
     }
   }
@@ -230,9 +219,7 @@ export class RegistrationState {
     try {
       return this.#accessStore.readRegistrationAccess(this.#eventId);
     } catch {
-      this.storageWarning =
-        "Не удалось прочитать сохранённую заявку. " +
-        "Если вы не записывались, это предупреждение можно не учитывать.";
+      this.storageWarning = m.registration_saved_unreadable();
       this.#clearUnreadableAccess();
 
       return null;

@@ -1,9 +1,19 @@
 <script lang="ts">
 import favicon from "#lib/assets/favicon.svg";
 import "#lib/styles/global.css";
+import { getLocale, locales, localizeHref } from "#lib/paraglide/runtime.js";
+import { page } from "$app/state";
 import type { LayoutProps } from "./$types";
 
 let { children }: LayoutProps = $props();
+const languageNames = {
+  ru: "Русский",
+  en: "English",
+  zh: "简体中文",
+  ar: "العربية",
+  he: "עברית",
+};
+const currentPath = $derived(page.url.pathname + page.url.search);
 </script>
 
 <svelte:head>
@@ -11,6 +21,25 @@ let { children }: LayoutProps = $props();
 </svelte:head>
 
 <main class="root">
+  <nav class="languages">
+    {#each locales as locale (locale)}
+      {#if locale === getLocale()}
+        <span lang={locale} dir="auto" aria-current="true">
+          {languageNames[locale]}
+        </span>
+      {:else}
+        <a
+          href={localizeHref(currentPath, { locale })}
+          lang={locale}
+          hreflang={locale}
+          dir="auto"
+          data-sveltekit-reload
+        >
+          {languageNames[locale]}
+        </a>
+      {/if}
+    {/each}
+  </nav>
   {@render children()}
 </main>
 
@@ -19,5 +48,12 @@ let { children }: LayoutProps = $props();
   max-width: 50rem;
   margin-inline: auto;
   padding: clamp(var(--space-8), 5vw, var(--space-12)) var(--space-4);
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block-end: var(--space-4);
 }
 </style>

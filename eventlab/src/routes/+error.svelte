@@ -1,12 +1,12 @@
 <script lang="ts">
+import { m } from "#lib/paraglide/messages.js";
+import { localizeHref } from "#lib/paraglide/runtime.js";
 import { refreshAll } from "$app/navigation";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
 
 const isNotFound = $derived(page.status === 404);
-const title = $derived(
-  isNotFound ? "Страница не найдена" : "Не удалось загрузить страницу",
-);
+const title = $derived(isNotFound ? m.page_not_found() : m.page_load_failed());
 
 let retryStatus = $state<RetryStatus>("idle");
 
@@ -24,16 +24,16 @@ type RetryStatus = "idle" | "retrying" | "failed";
   <title>{title} – EventLab</title>
 </svelte:head>
 
-<a href={resolve("/")}>Все мероприятия</a>
+<a href={localizeHref(resolve("/"))}>{m.catalog_link()}</a>
 
 <h1>{title}</h1>
 
 {#if isNotFound}
-  <p>Возможно, ссылка устарела или в ней опечатка.</p>
+  <p>{m.page_not_found_hint()}</p>
 {:else}
   {#if retryStatus === "failed"}
     <p class="notice notice--error" role="alert">
-      Снова не удалось загрузить страницу. Попробуйте чуть позже.
+      {m.page_retry_failed()}
     </p>
   {/if}
 
@@ -43,6 +43,6 @@ type RetryStatus = "idle" | "retrying" | "failed";
     disabled={retryStatus === "retrying"}
     onclick={retryLoading}
   >
-    {retryStatus === "retrying" ? "Пробуем снова…" : "Попробовать снова"}
+    {retryStatus === "retrying" ? m.page_retrying() : m.page_retry()}
   </button>
 {/if}

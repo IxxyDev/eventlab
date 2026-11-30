@@ -1,4 +1,5 @@
 <script lang="ts">
+import { m } from "#lib/paraglide/messages.js";
 import type { RegistrationRequest } from "../types.ts";
 
 type Props = {
@@ -30,28 +31,30 @@ async function handleSubmit(e: SubmitEvent) {
   aria-labelledby="registration-heading"
   aria-describedby={registrationError ? "registration-error" : undefined}
 >
-  <h2 id="registration-heading">Запись на мероприятие</h2>
+  <h2 id="registration-heading">{m.registration_heading()}</h2>
 
   <label>
-    Имя
+    {m.registration_name_label()}
     <input
       name="name"
       autocomplete="name"
+      dir="auto"
       bind:value={name}
       required
       pattern=".*\S.*"
-      title="Введите имя, содержащее не только пробелы"
+      title={m.registration_name_hint()}
       disabled={submitting}
       maxlength={100}
     >
   </label>
 
   <label>
-    Email
+    {m.registration_email_label()}
     <input
       type="email"
       name="email"
       autocomplete="email"
+      dir="ltr"
       bind:value={email}
       required
       disabled={submitting}
@@ -66,7 +69,7 @@ async function handleSubmit(e: SubmitEvent) {
   {/if}
 
   <button class="button" type="submit" disabled={submitting}>
-    {submitting ? "Отправляем заявку…" : "Записаться"}
+    {submitting ? m.registration_submitting() : m.registration_submit()}
   </button>
 </form>
 

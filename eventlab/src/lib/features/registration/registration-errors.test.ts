@@ -7,19 +7,19 @@ describe("describeRegistrationError", () => {
     {
       status: 409,
       code: "EMAIL_ALREADY_REGISTERED",
-      expected: "Этот email уже зарегистрирован на мероприятие.",
+      expected: "This email address is already registered for the event.",
     },
     {
       status: 400,
       code: "INVALID_IDEMPOTENCY_KEY",
       expected:
-        "Не удалось отправить заявку. Обновите страницу и попробуйте снова.",
+        "Could not submit your registration. Reload the page and try again.",
     },
     {
       status: 422,
       code: "IDEMPOTENCY_KEY_REUSED",
       expected:
-        "Не удалось отправить заявку. Обновите страницу и попробуйте снова.",
+        "Could not submit your registration. Reload the page and try again.",
     },
   ])(
     "should describe $code with its own message",
@@ -34,14 +34,20 @@ describe("describeRegistrationError", () => {
     {
       status: 409,
       code: "SEATS_ON_HOLD",
-      expected: "Регистрация отклонена. Обновите данные и попробуйте снова.",
+      expected:
+        "Registration was rejected. Refresh the information and try again.",
     },
     {
       status: 409,
       code: "toString",
-      expected: "Регистрация отклонена. Обновите данные и попробуйте снова.",
+      expected:
+        "Registration was rejected. Refresh the information and try again.",
     },
-    { status: 400, code: undefined, expected: "Проверьте имя и email." },
+    {
+      status: 400,
+      code: undefined,
+      expected: "Check your name and email address.",
+    },
   ])(
     "should fall back to a general message for $status with code $code",
     ({ status, code, expected }) => {
@@ -58,8 +64,7 @@ describe("describeRegistrationError", () => {
     const message = describeRegistrationError(error);
 
     expect(message).toEqual(
-      "Не удалось получить подтверждение от сервера. " +
-        "Нажмите «Записаться» ещё раз — вторая заявка не создастся.",
+      "Could not get confirmation from the server. Select Register again — this won't create a second registration.",
     );
   });
 });

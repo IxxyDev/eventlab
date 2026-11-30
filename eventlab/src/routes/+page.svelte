@@ -1,5 +1,7 @@
 <script lang="ts">
 import EventTimeAndPlace from "#lib/features/event/components/EventTimeAndPlace.svelte";
+import { m } from "#lib/paraglide/messages.js";
+import { localizeHref } from "#lib/paraglide/runtime.js";
 import { resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -7,25 +9,26 @@ const { data }: PageProps = $props();
 </script>
 
 <svelte:head>
-  <title>Мероприятия – EventLab</title>
-  <meta
-    name="description"
-    content="Найдите мероприятие, узнайте, когда и где оно пройдёт, и запишитесь на участие."
-  >
+  <title>{m.catalog_heading()} – EventLab</title>
+  <meta name="description" content={m.catalog_description()}>
 </svelte:head>
 
-<h1>Мероприятия</h1>
+<h1>{m.catalog_heading()}</h1>
 
 {#if data.events.length === 0}
-  <p class="notice">Мероприятий пока нет.</p>
+  <p class="notice">{m.catalog_empty()}</p>
 {:else}
   <ul class="list">
     {#each data.events as event (event.id)}
       <li class="card">
         <h2 class="title">
-          <a href={resolve("/events/[id]", { id: event.id })}>{event.title}</a>
+          <a href={localizeHref(resolve("/events/[id]", { id: event.id }))}>
+            <bdi>{event.title}</bdi>
+          </a>
         </h2>
-        <p class="organizer">Организатор: {event.organizationName}</p>
+        <p class="organizer">
+          {m.organizer_label()} <bdi>{event.organizationName}</bdi>
+        </p>
         <EventTimeAndPlace {event} />
       </li>
     {/each}

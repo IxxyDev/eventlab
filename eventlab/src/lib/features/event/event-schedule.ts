@@ -2,8 +2,11 @@ import type { EventDetails } from "./types.ts";
 
 type EventSchedule = Pick<EventDetails, "startsAt" | "endsAt" | "timeZone">;
 
-export function formatEventSchedule(schedule: EventSchedule): string {
-  const formatter = new Intl.DateTimeFormat("ru-RU", {
+export function formatEventSchedule(
+  schedule: EventSchedule,
+  locale: string,
+): string {
+  const formatter = new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",

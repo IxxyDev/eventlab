@@ -1,5 +1,6 @@
 <script lang="ts">
 import { onMount } from "svelte";
+import { m } from "#lib/paraglide/messages.js";
 import type { RegistrationState } from "../registration-state.svelte.ts";
 import RegistrationConfirmation from "./RegistrationConfirmation.svelte";
 import RegistrationForm from "./RegistrationForm.svelte";
@@ -17,7 +18,7 @@ onMount(() => {
 </script>
 
 <p class="storage-note">
-  Заявка хранится на сервере. Ключ доступа сохраняется в этом браузере.
+  {m.registration_storage_note()}
 </p>
 
 {#if registrationState.cancelNotice}
@@ -31,7 +32,7 @@ onMount(() => {
 {/if}
 
 {#if registrationState.restoreState.status === "loading"}
-  <p class="notice" role="status">Проверяем вашу регистрацию…</p>
+  <p class="notice" role="status">{m.registration_checking()}</p>
 {:else if registrationState.restoreState.status === "error"}
   <p class="notice notice--error" role="alert">
     {registrationState.restoreState.message}
@@ -42,7 +43,7 @@ onMount(() => {
     type="button"
     onclick={() => registrationState.restore()}
   >
-    Повторить проверку регистрации
+    {m.registration_recheck()}
   </button>
 {:else if registrationState.registration}
   <RegistrationConfirmation
@@ -53,11 +54,11 @@ onMount(() => {
   />
 {:else if !event.registrationOpen}
   <p class="notice" role="status">
-    Регистрация закрыта: мероприятие уже началось.
+    {m.registration_closed()}
   </p>
 {:else if event.availableSeats === 0}
   <p class="notice" role="status">
-    Свободные места закончились. Запись закрыта.
+    {m.registration_sold_out()}
   </p>
 {:else}
   <RegistrationForm

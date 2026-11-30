@@ -20,8 +20,72 @@ test("should open the selected event from the catalog", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("should switch the current event from Russian to Arabic", async ({
+  page,
+}) => {
+  await page.goto("/ru/events/stage-lighting?utm_source=telegram");
+
+  await page.getByRole("link", { name: "العربية", exact: true }).click();
+
+  await expect(page).toHaveURL("/ar/events/stage-lighting?utm_source=telegram");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Свет на сцене: от пульта до прожектора",
+      exact: true,
+    }),
+  ).toBeVisible();
+});
+
 test.describe("server responses", () => {
   test.use({ javaScriptEnabled: false });
+
+  for (const { path, heading } of [
+    { path: "/", heading: "Events" },
+    { path: "/ru", heading: "Мероприятия" },
+    { path: "/zh", heading: "活动" },
+    { path: "/ar", heading: "الفعاليات" },
+    { path: "/he", heading: "אירועים" },
+  ]) {
+    test(`should render the catalog heading for ${path}`, async ({ page }) => {
+      await page.goto(path);
+
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    });
+  }
+
+  for (const path of ["/ar", "/he"]) {
+    test(`should render ${path} right to left`, async ({ page }) => {
+      await page.goto(path);
+
+      await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    });
+  }
+
+  test("should declare Arabic as the catalog language on /ar", async ({
+    page,
+  }) => {
+    await page.goto("/ar");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  });
+
+  test("should show the Arabic catalog title on /ar", async ({ page }) => {
+    await page.goto("/ar");
+
+    await expect(page).toHaveTitle("الفعاليات – EventLab");
+  });
+
+  test("should translate the organizer label without changing the organizer name", async ({
+    page,
+  }) => {
+    await page.goto("/ar");
+
+    await expect(
+      page.getByText("الجهة المنظمة: Лаборатория света «Луч»", { exact: true }),
+    ).toBeVisible();
+  });
 
   test("should include the event title in the document title", async ({
     page,
@@ -83,5 +147,44 @@ test.describe("server responses", () => {
     const response = await request.get("events/vinyl-mastering");
 
     expect(response.status()).toEqual(404);
+  });
+
+  test("should keep Arabic when opening an event from the catalog", async ({
+    page,
+  }) => {
+    await page.goto("/ar");
+
+    await page
+      .getByRole("link", {
+        name: "Свет на сцене: от пульта до прожектора",
+        exact: true,
+      })
+      .click();
+
+    await expect(page).toHaveURL("/ar/events/stage-lighting");
+  });
+
+  test("should keep Arabic when returning to the catalog from an event", async ({
+    page,
+  }) => {
+    await page.goto("/ar/events/stage-lighting");
+
+    await page
+      .getByRole("link", { name: "جميع الفعاليات", exact: true })
+      .click();
+
+    await expect(page).toHaveURL("/ar");
+  });
+
+  test("should keep Arabic when returning to the catalog from a missing event", async ({
+    page,
+  }) => {
+    await page.goto("/ar/events/vinyl-mastering");
+
+    await page
+      .getByRole("link", { name: "جميع الفعاليات", exact: true })
+      .click();
+
+    await expect(page).toHaveURL("/ar");
   });
 });

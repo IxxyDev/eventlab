@@ -7,6 +7,8 @@ import RegistrationSection from "#lib/features/registration/components/Registrat
 import * as registrationAccess from "#lib/features/registration/registration-access.ts";
 import * as registrationApi from "#lib/features/registration/registration-api.ts";
 import { RegistrationState } from "#lib/features/registration/registration-state.svelte.ts";
+import { m } from "#lib/paraglide/messages.js";
+import { localizeHref } from "#lib/paraglide/runtime.js";
 import { asset, resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -36,42 +38,46 @@ const registrationState = new RegistrationState(openedEvent.id, {
   <meta property="og:type" content="website">
   <meta property="og:url" content={data.canonicalUrl}>
   <meta property="og:image" content={shareImageUrl}>
-  <meta property="og:image:alt" content="Логотип EventLab">
+  <meta property="og:image:alt" content={m.event_logo_alt()}>
 </svelte:head>
 
-<a href={resolve("/")}>Все мероприятия</a>
+<a href={localizeHref(resolve("/"))}>{m.catalog_link()}</a>
 
-<h1 class="title">{event.title}</h1>
+<h1 class="title" dir="auto">{event.title}</h1>
 
-<p class="organizer">Организатор: {event.organizationName}</p>
+<p class="organizer">
+  {m.organizer_label()} <bdi>{event.organizationName}</bdi>
+</p>
 
-<p class="description">{event.description}</p>
+<p class="description" dir="auto">{event.description}</p>
 
-<section class="details card" aria-label="Информация для участников">
+<section class="details card" aria-label={m.event_details_label()}>
   <div>
-    <h2 class="heading">Когда и где</h2>
+    <h2 class="heading">{m.event_time_and_place()}</h2>
     <EventTimeAndPlace {event} />
   </div>
 
   <div>
-    <h2 class="heading">Условия участия</h2>
-    <p class="seats">Всего мест: {event.capacity}.</p>
+    <h2 class="heading">{m.event_participation()}</h2>
+    <p class="seats">{m.event_capacity_label()} {event.capacity}</p>
     <p class="seats" aria-live="polite">
-      Свободных мест: {event.availableSeats}.
+      {m.event_available_seats_label()} {event.availableSeats}
     </p>
   </div>
 </section>
 
 {#if eventState.refreshing}
-  <p class="notice" role="status">Обновляем количество мест…</p>
-{:else if eventState.error}
-  <p class="notice notice--warning" role="alert">{eventState.error}</p>
+  <p class="notice" role="status">{m.event_refreshing_seats()}</p>
+{:else if eventState.refreshFailed}
+  <p class="notice notice--warning" role="alert">
+    {m.event_refresh_seats_failed()}
+  </p>
   <button
     class="button button--secondary"
     type="button"
     onclick={() => eventState.refresh()}
   >
-    Обновить количество мест
+    {m.event_refresh_seats()}
   </button>
 {/if}
 
