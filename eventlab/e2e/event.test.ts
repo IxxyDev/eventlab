@@ -77,6 +77,16 @@ test.describe("server responses", () => {
     await expect(page).toHaveTitle("الفعاليات – EventLab");
   });
 
+  test("should translate the organizer label without changing the organizer name", async ({
+    page,
+  }) => {
+    await page.goto("/ar");
+
+    await expect(
+      page.getByText("الجهة المنظمة: Лаборатория света «Луч»", { exact: true }),
+    ).toBeVisible();
+  });
+
   test("should include the event title in the document title", async ({
     page,
   }) => {
@@ -160,7 +170,7 @@ test.describe("server responses", () => {
     await page.goto("/ar/events/stage-lighting");
 
     await page
-      .getByRole("link", { name: "Все мероприятия", exact: true })
+      .getByRole("link", { name: "جميع الفعاليات", exact: true })
       .click();
 
     await expect(page).toHaveURL("/ar");
@@ -172,7 +182,7 @@ test.describe("server responses", () => {
     await page.goto("/ar/events/vinyl-mastering");
 
     await page
-      .getByRole("link", { name: "Все мероприятия", exact: true })
+      .getByRole("link", { name: "جميع الفعاليات", exact: true })
       .click();
 
     await expect(page).toHaveURL("/ar");

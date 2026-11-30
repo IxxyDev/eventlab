@@ -13,7 +13,7 @@ async function fillRegistration(page: Page): Promise<string> {
 }
 
 async function register(page: Page, eventId: string): Promise<string> {
-  await page.goto(`/events/${eventId}`);
+  await page.goto(`/ru/events/${eventId}`);
   const email = await fillRegistration(page);
   await page.getByRole("button", { name: "Записаться" }).click();
   await page.getByRole("heading", { name: "Вы зарегистрированы" }).waitFor();
@@ -61,7 +61,7 @@ test("should create one registration when the response is lost", async ({
       await route.abort("connectionreset");
     },
   );
-  await page.goto("/events/sound-workshop");
+  await page.goto("/ru/events/sound-workshop");
   await fillRegistration(page);
   await page.getByRole("button", { name: "Записаться" }).click();
   await page.getByRole("alert").waitFor();
@@ -76,7 +76,7 @@ test("should create one registration when the response is lost", async ({
 test("should have no accessibility violations on the registration form", async ({
   page,
 }) => {
-  await page.goto("/events/sound-workshop");
+  await page.goto("/ru/events/sound-workshop");
   await page.getByRole("button", { name: "Записаться" }).waitFor();
 
   const results = await new AxeBuilder({ page }).analyze();
@@ -89,7 +89,7 @@ test("should register for another event with the same email", async ({
 }) => {
   const email = await register(page, "sound-workshop");
 
-  await page.goto("/events/stage-lighting");
+  await page.goto("/ru/events/stage-lighting");
   await page.getByRole("textbox", { name: "Имя" }).fill("Анна");
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("button", { name: "Записаться" }).click();
@@ -105,7 +105,7 @@ test("should restore the first registration after registering for another event"
   const email = await register(page, "sound-workshop");
   await register(page, "stage-lighting");
 
-  await page.goto("/events/sound-workshop");
+  await page.goto("/ru/events/sound-workshop");
 
   await expect(
     page.getByText(`Email: ${email}`, { exact: true }),
@@ -133,7 +133,7 @@ test("should keep another event registration after cancelling", async ({
 
   await page.getByRole("button", { name: "Отменить регистрацию" }).click();
   await page.getByText("Регистрация отменена.", { exact: true }).waitFor();
-  await page.goto("/events/sound-workshop");
+  await page.goto("/ru/events/sound-workshop");
 
   await expect(
     page.getByText(`Email: ${email}`, { exact: true }),

@@ -48,8 +48,8 @@
   "registration_access_not_saved": "报名已成功，但浏览器未能保存访问密钥。刷新页面后将无法自动恢复报名信息。",
   "registration_canceled": "报名已取消。",
   "registration_cancel_outcome_unknown": "服务器没有响应，无法确认报名是否已取消。请再次点击“取消报名”。",
-  "registration_already_unavailable": "此报名已不可用，可能此前已取消。已移除保存的访问密钥。",
-  "registration_canceled_access_not_removed": "报名已取消，但浏览器未能移除保存的访问密钥。此密钥已失效。",
+  "registration_already_unavailable": "此报名已不可用。",
+  "registration_access_not_removed": "浏览器未能移除保存的访问密钥。",
   "registration_saved_unavailable": "保存的报名不可用：报名不存在，或访问密钥已失效。",
   "registration_restore_failed": "无法恢复报名。已保存的访问密钥未被移除。",
   "registration_saved_unreadable": "无法读取已保存的报名。如果你没有报名，可以忽略此提示。"

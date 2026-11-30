@@ -29,14 +29,14 @@ describe("Catalog page", () => {
     ]);
 
     await expect
-      .element(page.getByText("Организатор: Лаборатория света «Луч»"))
+      .element(page.getByText("Organizer: Лаборатория света «Луч»"))
       .toBeVisible();
   });
 
   it("should say that there are no events yet", async () => {
     renderComponent([]);
 
-    await expect.element(page.getByText("Мероприятий пока нет.")).toBeVisible();
+    await expect.element(page.getByText("No events yet.")).toBeVisible();
   });
 });
 

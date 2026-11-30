@@ -1,4 +1,5 @@
 <script lang="ts">
+import { m } from "#lib/paraglide/messages.js";
 import type { Registration } from "../types.ts";
 
 type Props = {
@@ -12,10 +13,15 @@ let { registration, cancelling, cancelError, onCancel }: Props = $props();
 </script>
 
 <div class="confirmation card" aria-busy={cancelling} role="status">
-  <h2>Вы зарегистрированы</h2>
-  <p>{registration.name}, сервер подтвердил вашу регистрацию.</p>
-  <p>Email: {registration.email}</p>
-  <p>Номер заявки: {registration.id}</p>
+  <h2>{m.registration_confirmed_heading()}</h2>
+  <p>{m.registration_confirmed_name_label()} <bdi>{registration.name}</bdi></p>
+  <p>
+    {m.registration_email_label()}: <bdi dir="ltr">{registration.email}</bdi>
+  </p>
+  <p>
+    {m.registration_confirmation_id_label()}
+    <bdi dir="ltr">{registration.id}</bdi>
+  </p>
 </div>
 
 {#if cancelError}
@@ -28,7 +34,7 @@ let { registration, cancelling, cancelError, onCancel }: Props = $props();
   disabled={cancelling}
   onclick={onCancel}
 >
-  {cancelling ? "Отменяем регистрацию…" : "Отменить регистрацию"}
+  {cancelling ? m.registration_cancelling() : m.registration_cancel()}
 </button>
 
 <style>

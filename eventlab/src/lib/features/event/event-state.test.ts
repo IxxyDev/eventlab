@@ -33,14 +33,12 @@ describe("EventState", () => {
     expect(state.details).toEqual(event);
   });
 
-  it("should warn that seats are not refreshed when a refresh fails", async () => {
+  it("should record a failed refresh", async () => {
     const state = new EventState(event, loseEvent);
 
     await state.refresh();
 
-    expect(state.error).toEqual(
-      "Не удалось обновить количество мест. Показаны последние полученные данные.",
-    );
+    expect(state.refreshFailed).toEqual(true);
   });
 
   it.each([

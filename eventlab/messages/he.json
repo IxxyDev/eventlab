@@ -48,8 +48,8 @@
   "registration_access_not_saved": "ההרשמה נוצרה, אך הדפדפן לא שמר את מפתח הגישה. לאחר רענון הדף לא יהיה אפשר לשחזר את ההרשמה אוטומטית.",
   "registration_canceled": "ההרשמה בוטלה.",
   "registration_cancel_outcome_unknown": "השרת לא הגיב, ולכן לא ידוע אם ההרשמה בוטלה. יש ללחוץ שוב על ״ביטול הרשמה״.",
-  "registration_already_unavailable": "ההרשמה אינה זמינה עוד. ייתכן שהיא בוטלה קודם לכן. מפתח הגישה השמור הוסר.",
-  "registration_canceled_access_not_removed": "ההרשמה בוטלה, אך הדפדפן לא הסיר את מפתח הגישה השמור. המפתח אינו תקף עוד.",
+  "registration_already_unavailable": "ההרשמה אינה זמינה עוד.",
+  "registration_access_not_removed": "הדפדפן לא הצליח להסיר את מפתח הגישה השמור.",
   "registration_saved_unavailable": "ההרשמה השמורה אינה זמינה: היא אינה קיימת או שמפתח הגישה כבר אינו תקף.",
   "registration_restore_failed": "לא היה אפשר לשחזר את ההרשמה. מפתח הגישה השמור לא הוסר.",
   "registration_saved_unreadable": "לא היה אפשר לקרוא את ההרשמה השמורה. אם לא נרשמת, אפשר להתעלם מההודעה הזו."

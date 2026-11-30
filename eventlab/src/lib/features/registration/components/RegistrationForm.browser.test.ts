@@ -23,10 +23,10 @@ function renderForm(
 describe("RegistrationForm", () => {
   it("should send the entered name and email", async () => {
     const onRegister = renderForm();
-    await page.getByRole("textbox", { name: "Имя" }).fill("Анна");
+    await page.getByRole("textbox", { name: "Name" }).fill("Анна");
     await page.getByRole("textbox", { name: "Email" }).fill("anna@example.com");
 
-    await page.getByRole("button", { name: "Записаться" }).click();
+    await page.getByRole("button", { name: "Register" }).click();
 
     expect(onRegister.mock.calls).toEqual([
       [{ name: "Анна", email: "anna@example.com" }],
@@ -42,10 +42,10 @@ describe("RegistrationForm", () => {
     { reason: "the email has no domain", name: "Анна", email: "anna" },
   ])("should not send the form when $reason", async ({ name, email }) => {
     const onRegister = renderForm();
-    await page.getByRole("textbox", { name: "Имя" }).fill(name);
+    await page.getByRole("textbox", { name: "Name" }).fill(name);
     await page.getByRole("textbox", { name: "Email" }).fill(email);
 
-    await page.getByRole("button", { name: "Записаться" }).click();
+    await page.getByRole("button", { name: "Register" }).click();
 
     expect(onRegister.mock.calls).toEqual([]);
   });
@@ -53,18 +53,20 @@ describe("RegistrationForm", () => {
   it("should lock the form while the request is being sent", async () => {
     renderForm({ submitting: true });
 
-    const button = page.getByRole("button", { name: "Отправляем заявку…" });
+    const button = page.getByRole("button", {
+      name: "Submitting registration…",
+    });
 
     await expect.element(button).toBeDisabled();
     await expect
-      .element(page.getByRole("textbox", { name: "Имя" }))
+      .element(page.getByRole("textbox", { name: "Name" }))
       .toBeDisabled();
   });
 
   it("should announce the registration error", async () => {
     renderForm({ registrationError: "Свободные места закончились." });
 
-    const form = page.getByRole("form", { name: "Запись на мероприятие" });
+    const form = page.getByRole("form", { name: "Event registration" });
 
     await expect
       .element(page.getByRole("alert"))

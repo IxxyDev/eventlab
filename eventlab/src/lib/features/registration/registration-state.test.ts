@@ -69,8 +69,7 @@ describe("RegistrationState", () => {
       await state.register(request);
 
       expect(state.registrationError).toEqual(
-        "Не удалось получить подтверждение от сервера. " +
-          "Нажмите «Записаться» ещё раз — вторая заявка не создастся.",
+        "Could not get confirmation from the server. Select Register again — this won't create a second registration.",
       );
       expect(state.submitting).toEqual(false);
     });
@@ -117,8 +116,7 @@ describe("RegistrationState", () => {
 
       expect(state.registration).toEqual(registration);
       expect(state.storageWarning).toEqual(
-        "Регистрация создана, но браузер не сохранил ключ доступа. " +
-          "После обновления страницы автоматическое восстановление не сработает.",
+        "Registration was created, but the browser couldn't save the access key. It won't restore your registration automatically after a reload.",
       );
     });
   });
@@ -150,7 +148,7 @@ describe("RegistrationState", () => {
 
       await state.cancel();
 
-      expect(state.cancelNotice).toEqual("Регистрация отменена.");
+      expect(state.cancelNotice).toEqual("Registration canceled.");
     });
 
     it("should clear the saved access of the event it was created with", async () => {
@@ -182,11 +180,26 @@ describe("RegistrationState", () => {
 
       expect(state.registration).toEqual(null);
       expect(state.cancelNotice).toEqual(
-        "Заявка уже недоступна: возможно, ее отменили раньше. " +
-          "Сохраненный ключ удален.",
+        "This registration is no longer available.",
       );
       expect(accessStore.clearRegistrationAccess.mock.calls).toEqual([
         ["sound-workshop"],
+      ]);
+    });
+
+    it("should report a failed key cleanup without claiming the missing registration was canceled", async () => {
+      const { state, api, accessStore } = createState(access);
+      api.cancelRegistration.mockRejectedValueOnce(new HttpError(404));
+      accessStore.clearRegistrationAccess.mockImplementationOnce(() => {
+        throw new DOMException("Storage is blocked", "SecurityError");
+      });
+      await state.restore();
+
+      await state.cancel();
+
+      expect([state.cancelNotice, state.storageWarning]).toEqual([
+        "This registration is no longer available.",
+        "The browser couldn't remove the saved access key.",
       ]);
     });
 
@@ -201,8 +214,7 @@ describe("RegistrationState", () => {
 
       expect(state.registration).toEqual(registration);
       expect(state.cancelError).toEqual(
-        "Не удалось получить ответ сервера, поэтому неизвестно, отменена ли заявка. " +
-          "Нажмите «Отменить регистрацию» ещё раз.",
+        "The server didn't respond, so we don't know whether your registration was canceled. Select Cancel registration again.",
       );
       expect(accessStore.clearRegistrationAccess.mock.calls).toEqual([]);
     });
@@ -249,8 +261,7 @@ describe("RegistrationState", () => {
       await state.restore();
 
       expect(state.storageWarning).toEqual(
-        "Сохранённая заявка недоступна: " +
-          "она отсутствует или ключ больше не подходит.",
+        "The saved registration is unavailable: it no longer exists or the access key is no longer valid.",
       );
     });
 
@@ -274,7 +285,7 @@ describe("RegistrationState", () => {
       expect(state.restoreState).toEqual({
         status: "error",
         message:
-          "Не удалось восстановить регистрацию. Сохраненный ключ не удален.",
+          "Could not restore your registration. The saved access key was not removed.",
       });
       expect(accessStore.clearRegistrationAccess.mock.calls).toEqual([]);
     });
@@ -293,8 +304,7 @@ describe("RegistrationState", () => {
       await state.restore();
 
       expect(state.storageWarning).toEqual(
-        "Не удалось прочитать сохранённую заявку. " +
-          "Если вы не записывались, это предупреждение можно не учитывать.",
+        "Could not read the saved registration. If you haven't registered, you can ignore this warning.",
       );
     });
 

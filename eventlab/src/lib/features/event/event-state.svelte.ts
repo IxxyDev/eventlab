@@ -3,7 +3,7 @@ import type { EventDetails } from "./types.ts";
 export class EventState {
   details: EventDetails;
   refreshing = $state(false);
-  error = $state("");
+  refreshFailed = $state(false);
 
   readonly #fetchEvent: FetchEventFn;
 
@@ -17,14 +17,13 @@ export class EventState {
       return;
     }
     this.refreshing = true;
-    this.error = "";
+    this.refreshFailed = false;
 
     try {
       this.details = await this.#fetchEvent();
     } catch (error) {
       console.error("Не удалось обновить мероприятие", error);
-      this.error =
-        "Не удалось обновить количество мест. Показаны последние полученные данные.";
+      this.refreshFailed = true;
     } finally {
       this.refreshing = false;
     }

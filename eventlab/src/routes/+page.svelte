@@ -10,26 +10,25 @@ const { data }: PageProps = $props();
 
 <svelte:head>
   <title>{m.catalog_heading()} – EventLab</title>
-  <meta
-    name="description"
-    content="Найдите мероприятие, узнайте, когда и где оно пройдёт, и запишитесь на участие."
-  >
+  <meta name="description" content={m.catalog_description()}>
 </svelte:head>
 
 <h1>{m.catalog_heading()}</h1>
 
 {#if data.events.length === 0}
-  <p class="notice">Мероприятий пока нет.</p>
+  <p class="notice">{m.catalog_empty()}</p>
 {:else}
   <ul class="list">
     {#each data.events as event (event.id)}
       <li class="card">
         <h2 class="title">
           <a href={localizeHref(resolve("/events/[id]", { id: event.id }))}>
-            {event.title}
+            <bdi>{event.title}</bdi>
           </a>
         </h2>
-        <p class="organizer">Организатор: {event.organizationName}</p>
+        <p class="organizer">
+          {m.organizer_label()} <bdi>{event.organizationName}</bdi>
+        </p>
         <EventTimeAndPlace {event} />
       </li>
     {/each}

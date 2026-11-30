@@ -44,7 +44,7 @@
                   "!#lib/paraglide/messages.js",
                   "!#lib/paraglide/runtime.js"
                 ],
-                "message": "Через #lib импортируйте файл с настоящим расширением: .ts, .svelte, .css или .svg."
+                "message": "Через #lib указывайте настоящее расширение файла. Для Paraglide используйте messages.js или runtime.js."
               }
             ]
           }

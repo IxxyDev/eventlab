@@ -17,7 +17,7 @@ const { event }: Props = $props();
     >{formatEventSchedule(event, getLocale())}</time
   >
 </p>
-<p class="venue">{event.venue}.</p>
+<p class="venue" dir="auto">{event.venue}.</p>
 
 <style>
 .time,

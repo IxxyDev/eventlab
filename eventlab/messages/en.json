@@ -48,8 +48,8 @@
   "registration_access_not_saved": "Registration was created, but the browser couldn't save the access key. It won't restore your registration automatically after a reload.",
   "registration_canceled": "Registration canceled.",
   "registration_cancel_outcome_unknown": "The server didn't respond, so we don't know whether your registration was canceled. Select Cancel registration again.",
-  "registration_already_unavailable": "This registration is no longer available. It may have been canceled earlier. The saved access key was removed.",
-  "registration_canceled_access_not_removed": "Registration was canceled, but the browser couldn't remove the saved access key. The key is no longer valid.",
+  "registration_already_unavailable": "This registration is no longer available.",
+  "registration_access_not_removed": "The browser couldn't remove the saved access key.",
   "registration_saved_unavailable": "The saved registration is unavailable: it no longer exists or the access key is no longer valid.",
   "registration_restore_failed": "Could not restore your registration. The saved access key was not removed.",
   "registration_saved_unreadable": "Could not read the saved registration. If you haven't registered, you can ignore this warning."

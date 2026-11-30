@@ -18,7 +18,7 @@ describe("Event page", () => {
     renderComponent();
 
     await expect
-      .element(page.getByRole("link", { name: "Все мероприятия" }))
+      .element(page.getByRole("link", { name: "All events" }))
       .toHaveAttribute("href", "/");
   });
 
@@ -28,7 +28,7 @@ describe("Event page", () => {
     );
 
     await expect
-      .element(page.getByText("Организатор: Лаборатория света «Луч»"))
+      .element(page.getByText("Organizer: Лаборатория света «Луч»"))
       .toBeVisible();
   });
 
@@ -51,7 +51,7 @@ describe("Event page", () => {
     await registerAnna();
 
     await expect
-      .element(page.getByText("Обновляем количество мест…"))
+      .element(page.getByText("Updating seat availability…"))
       .toBeVisible();
   });
 
@@ -62,7 +62,7 @@ describe("Event page", () => {
     await registerAnna();
 
     await expect
-      .element(page.getByRole("button", { name: "Обновить количество мест" }))
+      .element(page.getByRole("button", { name: "Refresh seat availability" }))
       .toBeVisible();
   });
 });
@@ -125,7 +125,7 @@ function keepWaiting(): Promise<Response> {
 }
 
 async function registerAnna() {
-  await page.getByRole("textbox", { name: "Имя" }).fill("Анна");
+  await page.getByRole("textbox", { name: "Name" }).fill("Анна");
   await page.getByRole("textbox", { name: "Email" }).fill("anna@example.com");
-  await page.getByRole("button", { name: "Записаться" }).click();
+  await page.getByRole("button", { name: "Register" }).click();
 }
