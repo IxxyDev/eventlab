@@ -10,7 +10,6 @@
   "event_time_and_place": "الزمان والمكان",
   "event_participation": "تفاصيل المشاركة",
   "event_capacity_label": "إجمالي الأماكن:",
-  "event_available_seats_label": "الأماكن المتاحة:",
   "event_available_seats": [
     {
       "declarations": ["input count", "local form = count: plural"],

@@ -10,7 +10,6 @@
   "event_time_and_place": "When and where",
   "event_participation": "Participation details",
   "event_capacity_label": "Total seats:",
-  "event_available_seats_label": "Available seats:",
   "event_available_seats": [
     {
       "declarations": ["input count", "local form = count: plural"],

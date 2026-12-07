@@ -10,7 +10,6 @@
   "event_time_and_place": "Когда и где",
   "event_participation": "Условия участия",
   "event_capacity_label": "Всего мест:",
-  "event_available_seats_label": "Свободных мест:",
   "event_available_seats": [
     {
       "declarations": ["input count", "local form = count: plural"],
