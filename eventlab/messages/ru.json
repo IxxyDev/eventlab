@@ -11,6 +11,17 @@
   "event_participation": "Условия участия",
   "event_capacity_label": "Всего мест:",
   "event_available_seats_label": "Свободных мест:",
+  "event_available_seats": [
+    {
+      "declarations": ["input count", "local form = count: plural"],
+      "selectors": ["form"],
+      "match": {
+        "form=one": "Осталось {count} свободное место",
+        "form=few": "Осталось {count} свободных места",
+        "form=*": "Осталось {count} свободных мест"
+      }
+    }
+  ],
   "event_refreshing_seats": "Обновляем количество мест…",
   "event_refresh_seats_failed": "Не удалось обновить количество мест. Показаны последние полученные данные.",
   "event_refresh_seats": "Обновить количество мест",

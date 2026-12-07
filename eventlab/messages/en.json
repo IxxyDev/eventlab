@@ -11,6 +11,16 @@
   "event_participation": "Participation details",
   "event_capacity_label": "Total seats:",
   "event_available_seats_label": "Available seats:",
+  "event_available_seats": [
+    {
+      "declarations": ["input count", "local form = count: plural"],
+      "selectors": ["form"],
+      "match": {
+        "form=one": "{count} seat left",
+        "form=*": "{count} seats left"
+      }
+    }
+  ],
   "event_refreshing_seats": "Updating seat availability…",
   "event_refresh_seats_failed": "Could not update seat availability. Showing the last known information.",
   "event_refresh_seats": "Refresh seat availability",
