@@ -48,3 +48,32 @@ test("should list the catalog and event pages in the sitemap", async ({
     ],
   });
 });
+
+test("should advertise all language versions of the same event in the page head", async ({
+  request,
+  page,
+  baseURL,
+}) => {
+  const path = "/events/sound-workshop";
+
+  const response = await request.get(`/ru${path}?from=catalog`);
+  const html = await response.text();
+  const links = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return Object.fromEntries(
+      Array.from(
+        doc.head.querySelectorAll('link[rel="alternate"][hreflang]'),
+        (link) => [link.getAttribute("hreflang"), link.getAttribute("href")],
+      ),
+    );
+  }, html);
+
+  expect(response.status()).toEqual(200);
+  expect(links).toEqual({
+    en: new URL(path, baseURL).href,
+    ru: new URL(`/ru${path}`, baseURL).href,
+    zh: new URL(`/zh${path}`, baseURL).href,
+    ar: new URL(`/ar${path}`, baseURL).href,
+    he: new URL(`/he${path}`, baseURL).href,
+  });
+});
