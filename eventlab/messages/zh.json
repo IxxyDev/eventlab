@@ -11,6 +11,7 @@
   "event_participation": "参与须知",
   "event_capacity_label": "总名额：",
   "event_available_seats_label": "剩余名额：",
+  "event_available_seats": "还剩 {count} 个名额",
   "event_refreshing_seats": "正在更新剩余名额…",
   "event_refresh_seats_failed": "无法更新剩余名额。当前显示上次获取的信息。",
   "event_refresh_seats": "更新剩余名额",

@@ -11,6 +11,17 @@
   "event_participation": "פרטי השתתפות",
   "event_capacity_label": "סך כל המקומות:",
   "event_available_seats_label": "מקומות פנויים:",
+  "event_available_seats": [
+    {
+      "declarations": ["input count", "local form = count: plural"],
+      "selectors": ["form"],
+      "match": {
+        "form=one": "נשאר מקום אחד",
+        "form=two": "נשארו שני מקומות",
+        "form=*": "נשארו {count} מקומות"
+      }
+    }
+  ],
   "event_refreshing_seats": "מעדכנים את זמינות המקומות…",
   "event_refresh_seats_failed": "לא הצלחנו לעדכן את זמינות המקומות. מוצג המידע האחרון שהתקבל.",
   "event_refresh_seats": "עדכון זמינות המקומות",

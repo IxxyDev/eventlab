@@ -11,6 +11,20 @@
   "event_participation": "تفاصيل المشاركة",
   "event_capacity_label": "إجمالي الأماكن:",
   "event_available_seats_label": "الأماكن المتاحة:",
+  "event_available_seats": [
+    {
+      "declarations": ["input count", "local form = count: plural"],
+      "selectors": ["form"],
+      "match": {
+        "form=zero": "لم تعد هناك أماكن متاحة",
+        "form=one": "بقي مكان واحد",
+        "form=two": "بقي مكانان",
+        "form=few": "بقيت {count} أماكن",
+        "form=many": "بقي {count} مكانًا",
+        "form=*": "عدد الأماكن المتبقية: {count}"
+      }
+    }
+  ],
   "event_refreshing_seats": "جارٍ تحديث الأماكن المتاحة…",
   "event_refresh_seats_failed": "تعذّر تحديث الأماكن المتاحة. تُعرض آخر المعلومات المتوفرة.",
   "event_refresh_seats": "تحديث الأماكن المتاحة",
