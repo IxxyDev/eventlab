@@ -14,11 +14,20 @@ test("should advertise the sitemap in robots.txt", async ({
   );
 });
 
-test("should list the catalog and event pages in the sitemap", async ({
+test("should list the catalog and event pages in every language", async ({
   request,
   page,
   baseURL,
 }) => {
+  const expectedUrls = ["/", "/ru", "/zh", "/ar", "/he"]
+    .flatMap((catalogPath) => [
+      catalogPath,
+      `${catalogPath === "/" ? "" : catalogPath}/events/sound-workshop`,
+      `${catalogPath === "/" ? "" : catalogPath}/events/stage-lighting`,
+    ])
+    .map((path) => new URL(path, baseURL).href)
+    .sort();
+
   const response = await request.get("/sitemap.xml");
   const xml = await response.text();
   const sitemap = await page.evaluate((source) => {
@@ -41,11 +50,7 @@ test("should list the catalog and event pages in the sitemap", async ({
   expect(sitemap).toEqual({
     namespace: "http://www.sitemaps.org/schemas/sitemap/0.9",
     errors: 0,
-    urls: [
-      new URL("/", baseURL).href,
-      new URL("/events/sound-workshop", baseURL).href,
-      new URL("/events/stage-lighting", baseURL).href,
-    ],
+    urls: expectedUrls,
   });
 });
 
