@@ -18,6 +18,15 @@ const currentPath = $derived(page.url.pathname + page.url.search);
 
 <svelte:head>
   <link rel="icon" href={favicon}>
+  {#if page.status === 200}
+    {#each locales as locale (locale)}
+      <link
+        rel="alternate"
+        hreflang={locale}
+        href={new URL(localizeHref(page.url.pathname, { locale }), page.url.origin).href}
+      >
+    {/each}
+  {/if}
 </svelte:head>
 
 <main class="root">
