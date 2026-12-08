@@ -99,6 +99,28 @@ test("should register for another event with the same email", async ({
   ).toBeVisible();
 });
 
+test("should explain in Russian when an email is already registered for the same event", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const email = await register(page, "stage-lighting");
+  const otherPage = await browser.newPage({ baseURL });
+
+  try {
+    await otherPage.goto("/ru/events/stage-lighting");
+    await otherPage.getByRole("textbox", { name: "Имя" }).fill("Анна");
+    await otherPage.getByRole("textbox", { name: "Email" }).fill(email);
+    await otherPage.getByRole("button", { name: "Записаться" }).click();
+
+    await expect(otherPage.getByRole("alert")).toHaveText(
+      "Этот email уже зарегистрирован на мероприятие.",
+    );
+  } finally {
+    await otherPage.close();
+  }
+});
+
 test("should restore the first registration after registering for another event", async ({
   page,
 }) => {
