@@ -161,3 +161,21 @@ test("should keep another event registration after cancelling", async ({
     page.getByText(`Email: ${email}`, { exact: true }),
   ).toBeVisible();
 });
+
+test("should keep the email left to right when registering in Arabic", async ({
+  page,
+}) => {
+  const email = `e2e-${crypto.randomUUID()}@example.com`;
+  await page.goto("/ar/events/stage-lighting");
+  const emailField = page.getByRole("textbox", { name: "البريد الإلكتروني" });
+  await expect(emailField).toHaveCSS("direction", "ltr");
+  await page.getByRole("textbox", { name: "الاسم" }).fill("ليلى");
+  await emailField.fill(email);
+
+  await page.getByRole("button", { name: "سجّل", exact: true }).click();
+
+  await expect(page.getByRole("heading", { name: "تم تسجيلك" })).toBeVisible();
+  const confirmedEmail = page.getByText(email, { exact: true });
+  await expect(confirmedEmail).toBeVisible();
+  await expect(confirmedEmail).toHaveCSS("direction", "ltr");
+});
