@@ -61,7 +61,7 @@ const registrationState = new RegistrationState(openedEvent.id, {
     <h2 class="heading">{m.event_participation()}</h2>
     <p class="seats">{m.event_capacity_label()} {event.capacity}</p>
     <p class="seats" aria-live="polite">
-      {m.event_available_seats_label()} {event.availableSeats}
+      {m.event_available_seats({ count: event.availableSeats })}
     </p>
   </div>
 </section>

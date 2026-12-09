@@ -1,4 +1,5 @@
 import { getEvents } from "#lib/features/event/event-api.ts";
+import { locales, localizeUrl } from "#lib/paraglide/runtime.js";
 import { resolve } from "$app/paths";
 import type { RequestHandler } from "./$types";
 
@@ -9,8 +10,14 @@ export const GET: RequestHandler = async ({ fetch, url }) => {
     ...events.map(({ id }) => resolve("/events/[id]", { id })),
   ];
   const entries = paths
-    .map(
-      (path) => `<url><loc>${escapeXml(new URL(path, url).href)}</loc></url>`,
+    .flatMap((path) =>
+      locales.map((locale) => {
+        const localized = localizeUrl(new URL(path, url), { locale });
+        if (localized.pathname !== "/") {
+          localized.pathname = localized.pathname.replace(/\/$/, "");
+        }
+        return `<url><loc>${escapeXml(localized.href)}</loc></url>`;
+      }),
     )
     .join("\n");
 

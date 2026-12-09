@@ -99,6 +99,28 @@ test("should register for another event with the same email", async ({
   ).toBeVisible();
 });
 
+test("should explain in Russian when an email is already registered for the same event", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const email = await register(page, "stage-lighting");
+  const otherPage = await browser.newPage({ baseURL });
+
+  try {
+    await otherPage.goto("/ru/events/stage-lighting");
+    await otherPage.getByRole("textbox", { name: "Имя" }).fill("Анна");
+    await otherPage.getByRole("textbox", { name: "Email" }).fill(email);
+    await otherPage.getByRole("button", { name: "Записаться" }).click();
+
+    await expect(otherPage.getByRole("alert")).toHaveText(
+      "Этот email уже зарегистрирован на мероприятие.",
+    );
+  } finally {
+    await otherPage.close();
+  }
+});
+
 test("should restore the first registration after registering for another event", async ({
   page,
 }) => {
@@ -138,4 +160,22 @@ test("should keep another event registration after cancelling", async ({
   await expect(
     page.getByText(`Email: ${email}`, { exact: true }),
   ).toBeVisible();
+});
+
+test("should keep the email left to right when registering in Arabic", async ({
+  page,
+}) => {
+  const email = `e2e-${crypto.randomUUID()}@example.com`;
+  await page.goto("/ar/events/stage-lighting");
+  const emailField = page.getByRole("textbox", { name: "البريد الإلكتروني" });
+  await expect(emailField).toHaveCSS("direction", "ltr");
+  await page.getByRole("textbox", { name: "الاسم" }).fill("ليلى");
+  await emailField.fill(email);
+
+  await page.getByRole("button", { name: "سجّل", exact: true }).click();
+
+  await expect(page.getByRole("heading", { name: "تم تسجيلك" })).toBeVisible();
+  const confirmedEmail = page.getByText(email, { exact: true });
+  await expect(confirmedEmail).toBeVisible();
+  await expect(confirmedEmail).toHaveCSS("direction", "ltr");
 });
