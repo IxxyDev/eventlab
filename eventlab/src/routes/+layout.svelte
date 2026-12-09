@@ -23,7 +23,10 @@ const currentPath = $derived(page.url.pathname + page.url.search);
       <link
         rel="alternate"
         hreflang={locale}
-        href={new URL(localizeHref(page.url.pathname, { locale }), page.url.origin).href}
+        href={new URL(
+          localizeHref(page.url.pathname, { locale }),
+          page.url.origin,
+        ).href}
       >
     {/each}
   {/if}
