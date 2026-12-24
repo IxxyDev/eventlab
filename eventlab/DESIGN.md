@@ -52,8 +52,9 @@ RegistrationForm: fields, user input, and submission of entered data.
 RegistrationConfirmation: presentation of a confirmed registration.
 Page: requests, registration recovery, and flow orchestration.
 Shared design values belong in global CSS.
-Native buttons share the global `.button` class for primary actions.
-Retry actions use `.button.button--secondary` with a neutral surface and border.
+`Button` renders a native HTML button and defaults to the `primary` variant.
+Use `variant="secondary"` for secondary actions with a neutral surface and border.
+Buttons default to `type="button"`. Use `type="submit"` to submit a form.
 Both variants define hover, active, keyboard focus, and disabled states.
 Hover styles apply only when the device supports hovering.
 Global `.card` styles define shared surfaces for details, forms, and confirmation.

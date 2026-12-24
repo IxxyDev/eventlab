@@ -1,5 +1,6 @@
 <script lang="ts">
 import { m } from "#lib/paraglide/messages.js";
+import Button from "#lib/shared/ui/Button.svelte";
 import type { Registration } from "../types.ts";
 
 type Props = {
@@ -28,14 +29,15 @@ let { registration, cancelling, cancelError, onCancel }: Props = $props();
   <p class="notice notice--error" role="alert">{cancelError}</p>
 {/if}
 
-<button
-  class="button button--secondary"
-  type="button"
-  disabled={cancelling}
-  onclick={onCancel}
->
-  {cancelling ? m.registration_cancelling() : m.registration_cancel()}
-</button>
+<div class="actions">
+  <Button
+    variant="secondary"
+    disabled={cancelling}
+    onclick={onCancel}
+  >
+    {cancelling ? m.registration_cancelling() : m.registration_cancel()}
+  </Button>
+</div>
 
 <style>
 .confirmation {
@@ -55,7 +57,7 @@ p {
   margin-block: var(--space-2);
 }
 
-button {
-  margin-top: var(--space-4);
+.actions {
+  padding-block-start: var(--space-4);
 }
 </style>

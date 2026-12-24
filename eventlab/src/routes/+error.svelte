@@ -1,6 +1,7 @@
 <script lang="ts">
 import { m } from "#lib/paraglide/messages.js";
 import { localizeHref } from "#lib/paraglide/runtime.js";
+import Button from "#lib/shared/ui/Button.svelte";
 import { refreshAll } from "$app/navigation";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
@@ -37,12 +38,10 @@ type RetryStatus = "idle" | "retrying" | "failed";
     </p>
   {/if}
 
-  <button
-    class="button"
-    type="button"
+  <Button
     disabled={retryStatus === "retrying"}
     onclick={retryLoading}
   >
     {retryStatus === "retrying" ? m.page_retrying() : m.page_retry()}
-  </button>
+  </Button>
 {/if}

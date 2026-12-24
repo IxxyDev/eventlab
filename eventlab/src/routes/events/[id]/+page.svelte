@@ -9,6 +9,7 @@ import * as registrationApi from "#lib/features/registration/registration-api.ts
 import { RegistrationState } from "#lib/features/registration/registration-state.svelte.ts";
 import { m } from "#lib/paraglide/messages.js";
 import { localizeHref } from "#lib/paraglide/runtime.js";
+import Button from "#lib/shared/ui/Button.svelte";
 import { asset, resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -72,13 +73,9 @@ const registrationState = new RegistrationState(openedEvent.id, {
   <p class="notice notice--warning" role="alert">
     {m.event_refresh_seats_failed()}
   </p>
-  <button
-    class="button button--secondary"
-    type="button"
-    onclick={() => eventState.refresh()}
-  >
+  <Button variant="secondary" onclick={() => eventState.refresh()}>
     {m.event_refresh_seats()}
-  </button>
+  </Button>
 {/if}
 
 <RegistrationSection {registrationState} {event} />

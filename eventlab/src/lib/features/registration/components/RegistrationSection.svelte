@@ -1,6 +1,7 @@
 <script lang="ts">
 import { onMount } from "svelte";
 import { m } from "#lib/paraglide/messages.js";
+import Button from "#lib/shared/ui/Button.svelte";
 import type { RegistrationState } from "../registration-state.svelte.ts";
 import RegistrationConfirmation from "./RegistrationConfirmation.svelte";
 import RegistrationForm from "./RegistrationForm.svelte";
@@ -38,13 +39,9 @@ onMount(() => {
     {registrationState.restoreState.message}
   </p>
 
-  <button
-    class="button button--secondary"
-    type="button"
-    onclick={() => registrationState.restore()}
-  >
+  <Button variant="secondary" onclick={() => registrationState.restore()}>
     {m.registration_recheck()}
-  </button>
+  </Button>
 {:else if registrationState.registration}
   <RegistrationConfirmation
     registration={registrationState.registration}

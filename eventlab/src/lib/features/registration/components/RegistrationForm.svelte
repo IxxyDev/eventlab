@@ -1,5 +1,6 @@
 <script lang="ts">
 import { m } from "#lib/paraglide/messages.js";
+import Button from "#lib/shared/ui/Button.svelte";
 import type { RegistrationRequest } from "../types.ts";
 
 type Props = {
@@ -68,9 +69,9 @@ async function handleSubmit(e: SubmitEvent) {
     </p>
   {/if}
 
-  <button class="button" type="submit" disabled={submitting}>
+  <Button type="submit" disabled={submitting}>
     {submitting ? m.registration_submitting() : m.registration_submit()}
-  </button>
+  </Button>
 </form>
 
 <style>
