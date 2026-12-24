@@ -2,6 +2,7 @@
 import { onMount } from "svelte";
 import { m } from "#lib/paraglide/messages.js";
 import Button from "#lib/shared/ui/Button.svelte";
+import Notice from "#lib/shared/ui/Notice.svelte";
 import type { RegistrationState } from "../registration-state.svelte.ts";
 import RegistrationConfirmation from "./RegistrationConfirmation.svelte";
 import RegistrationForm from "./RegistrationForm.svelte";
@@ -23,21 +24,25 @@ onMount(() => {
 </p>
 
 {#if registrationState.cancelNotice}
-  <p class="notice" role="status">{registrationState.cancelNotice}</p>
+  <Notice role="status">
+    {registrationState.cancelNotice}
+  </Notice>
 {/if}
 
 {#if registrationState.storageWarning}
-  <p class="notice notice--warning" role="status">
+  <Notice variant="warning" role="status">
     {registrationState.storageWarning}
-  </p>
+  </Notice>
 {/if}
 
 {#if registrationState.restoreState.status === "loading"}
-  <p class="notice" role="status">{m.registration_checking()}</p>
+  <Notice role="status">
+    {m.registration_checking()}
+  </Notice>
 {:else if registrationState.restoreState.status === "error"}
-  <p class="notice notice--error" role="alert">
+  <Notice variant="error" role="alert">
     {registrationState.restoreState.message}
-  </p>
+  </Notice>
 
   <Button variant="secondary" onclick={() => registrationState.restore()}>
     {m.registration_recheck()}
@@ -50,13 +55,13 @@ onMount(() => {
     onCancel={() => registrationState.cancel()}
   />
 {:else if !event.registrationOpen}
-  <p class="notice" role="status">
+  <Notice role="status">
     {m.registration_closed()}
-  </p>
+  </Notice>
 {:else if event.availableSeats === 0}
-  <p class="notice" role="status">
+  <Notice role="status">
     {m.registration_sold_out()}
-  </p>
+  </Notice>
 {:else}
   <RegistrationForm
     submitting={registrationState.submitting}
@@ -70,9 +75,5 @@ onMount(() => {
   margin-block: var(--space-6);
   color: var(--color-text-muted);
   font-size: 0.875rem;
-}
-
-.notice {
-  margin-block: var(--space-2);
 }
 </style>

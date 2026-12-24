@@ -58,8 +58,11 @@ Buttons default to `type="button"`. Use `type="submit"` to submit a form.
 Both variants define hover, active, keyboard focus, and disabled states.
 Hover styles apply only when the device supports hovering.
 Global `.card` styles define shared surfaces for details, forms, and confirmation.
-Global `.notice` styles distinguish progress, errors, and warnings with text
-and color. Confirmation uses a success surface and an explicit heading.
+`Notice` uses `info` (default), `warning`, or `error` for presentation.
+Choose the announcement role independently: `status` for routine updates,
+`alert` for urgent messages, and no role for static text.
+Use `id` to associate an error with its form via `aria-describedby`.
+Confirmation uses a success surface and an explicit heading.
 The registration form has a visible heading and an accessible name.
 
 ## Accessibility

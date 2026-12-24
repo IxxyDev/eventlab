@@ -2,6 +2,7 @@
 import { m } from "#lib/paraglide/messages.js";
 import { localizeHref } from "#lib/paraglide/runtime.js";
 import Button from "#lib/shared/ui/Button.svelte";
+import Notice from "#lib/shared/ui/Notice.svelte";
 import { refreshAll } from "$app/navigation";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
@@ -33,9 +34,9 @@ type RetryStatus = "idle" | "retrying" | "failed";
   <p>{m.page_not_found_hint()}</p>
 {:else}
   {#if retryStatus === "failed"}
-    <p class="notice notice--error" role="alert">
+    <Notice variant="error" role="alert" --notice-margin="1em">
       {m.page_retry_failed()}
-    </p>
+    </Notice>
   {/if}
 
   <Button

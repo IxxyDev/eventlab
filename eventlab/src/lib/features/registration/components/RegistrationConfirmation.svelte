@@ -1,6 +1,7 @@
 <script lang="ts">
 import { m } from "#lib/paraglide/messages.js";
 import Button from "#lib/shared/ui/Button.svelte";
+import Notice from "#lib/shared/ui/Notice.svelte";
 import type { Registration } from "../types.ts";
 
 type Props = {
@@ -26,7 +27,9 @@ let { registration, cancelling, cancelError, onCancel }: Props = $props();
 </div>
 
 {#if cancelError}
-  <p class="notice notice--error" role="alert">{cancelError}</p>
+  <Notice variant="error" role="alert">
+    {cancelError}
+  </Notice>
 {/if}
 
 <div class="actions">

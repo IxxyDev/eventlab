@@ -1,6 +1,7 @@
 <script lang="ts">
 import { m } from "#lib/paraglide/messages.js";
 import Button from "#lib/shared/ui/Button.svelte";
+import Notice from "#lib/shared/ui/Notice.svelte";
 import type { RegistrationRequest } from "../types.ts";
 
 type Props = {
@@ -64,9 +65,14 @@ async function handleSubmit(e: SubmitEvent) {
   </label>
 
   {#if registrationError}
-    <p id="registration-error" class="notice notice--error" role="alert">
+    <Notice
+      variant="error"
+      role="alert"
+      id="registration-error"
+      --notice-margin="0"
+    >
       {registrationError}
-    </p>
+    </Notice>
   {/if}
 
   <Button type="submit" disabled={submitting}>
@@ -75,10 +81,6 @@ async function handleSubmit(e: SubmitEvent) {
 </form>
 
 <style>
-p {
-  margin: 0;
-}
-
 form {
   display: grid;
   gap: var(--space-4);

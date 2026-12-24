@@ -10,6 +10,7 @@ import { RegistrationState } from "#lib/features/registration/registration-state
 import { m } from "#lib/paraglide/messages.js";
 import { localizeHref } from "#lib/paraglide/runtime.js";
 import Button from "#lib/shared/ui/Button.svelte";
+import Notice from "#lib/shared/ui/Notice.svelte";
 import { asset, resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -68,11 +69,14 @@ const registrationState = new RegistrationState(openedEvent.id, {
 </section>
 
 {#if eventState.refreshing}
-  <p class="notice" role="status">{m.event_refreshing_seats()}</p>
+  <Notice role="status">
+    {m.event_refreshing_seats()}
+  </Notice>
 {:else if eventState.refreshFailed}
-  <p class="notice notice--warning" role="alert">
+  <Notice variant="warning" role="alert">
     {m.event_refresh_seats_failed()}
-  </p>
+  </Notice>
+
   <Button variant="secondary" onclick={() => eventState.refresh()}>
     {m.event_refresh_seats()}
   </Button>
@@ -105,8 +109,7 @@ const registrationState = new RegistrationState(openedEvent.id, {
 }
 
 .organizer,
-.seats,
-.notice {
+.seats {
   margin-block: var(--space-2);
 }
 

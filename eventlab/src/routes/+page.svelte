@@ -2,6 +2,7 @@
 import EventTimeAndPlace from "#lib/features/event/components/EventTimeAndPlace.svelte";
 import { m } from "#lib/paraglide/messages.js";
 import { localizeHref } from "#lib/paraglide/runtime.js";
+import Notice from "#lib/shared/ui/Notice.svelte";
 import { resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -16,7 +17,9 @@ const { data }: PageProps = $props();
 <h1>{m.catalog_heading()}</h1>
 
 {#if data.events.length === 0}
-  <p class="notice">{m.catalog_empty()}</p>
+  <Notice --notice-margin="1em">
+    {m.catalog_empty()}
+  </Notice>
 {:else}
   <ul class="list">
     {#each data.events as event (event.id)}
