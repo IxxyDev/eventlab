@@ -99,7 +99,7 @@ label {
 input {
   min-width: 0;
   padding: var(--space-3);
-  border: 1px solid var(--color-input-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);

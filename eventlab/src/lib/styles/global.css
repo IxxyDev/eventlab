@@ -72,7 +72,7 @@ input:focus-visible {
 }
 
 .button--secondary {
-  border-color: var(--color-input-border);
+  border-color: var(--color-control-border);
   background: var(--color-surface);
   color: var(--color-text);
 }
