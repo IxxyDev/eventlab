@@ -62,6 +62,13 @@ input {
   min-block-size: var(--control-min-size);
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 .card {
   padding: clamp(var(--space-4), 4vw, var(--space-6));
   border: 1px solid var(--color-border);
@@ -123,11 +130,6 @@ input {
 
 .button--secondary:active:not(:disabled) {
   background: var(--color-secondary-active);
-}
-
-.button:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
 }
 
 .button:disabled {

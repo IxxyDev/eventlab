@@ -111,9 +111,4 @@ input:disabled {
   background: var(--color-background);
   cursor: not-allowed;
 }
-
-input:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
-}
 </style>
