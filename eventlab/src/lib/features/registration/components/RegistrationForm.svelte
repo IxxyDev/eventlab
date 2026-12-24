@@ -86,8 +86,8 @@ form {
 
 h2 {
   margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.3;
+  font-size: var(--font-size-heading-lg);
+  line-height: var(--line-height-heading-lg);
 }
 
 label {
