@@ -23,7 +23,7 @@ const { data }: PageProps = $props();
     {m.catalog_empty()}
   </Notice>
 {:else}
-  <ul class="list">
+  <ul class="grid gap-4 list-none p-0">
     {#each data.events as event (event.id)}
       <li>
         <Card>
@@ -32,7 +32,7 @@ const { data }: PageProps = $props();
               <bdi>{event.title}</bdi>
             </a>
           </Heading>
-          <p class="organizer">
+          <p class="my-2">
             {m.organizer_label()} <bdi>{event.organizationName}</bdi>
           </p>
           <EventTimeAndPlace {event} />
@@ -41,16 +41,3 @@ const { data }: PageProps = $props();
     {/each}
   </ul>
 {/if}
-
-<style>
-.list {
-  display: grid;
-  gap: var(--space-4);
-  padding: 0;
-  list-style: none;
-}
-
-.organizer {
-  margin-block: var(--space-2);
-}
-</style>

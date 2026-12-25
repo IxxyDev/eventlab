@@ -111,8 +111,12 @@ Do not expose internal HTTP codes or exceptions to users.
 
 ## Implementation constraints
 
-Svelte 5, TypeScript, and plain CSS.
-No new UI libraries at this stage.
+Build components with Svelte 5 and TypeScript, without a third-party UI kit.
+Use Tailwind CSS 4 utilities for simple layouts and spacing.
+Map spacing utilities to EventLab tokens in `global.css` with `@theme inline`.
+Import utilities only, without Preflight or the default theme, to preserve
+existing base styles and browser defaults.
+Keep component styles and interaction states in scoped Svelte CSS.
 
 ## Open questions
 

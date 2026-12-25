@@ -11,17 +11,10 @@ interface Props {
 const { event }: Props = $props();
 </script>
 
-<p class="time">
+<p class="my-2">
   {m.event_local_time_label()}
   <time datetime={event.startsAt}
     >{formatEventSchedule(event, getLocale())}</time
   >
 </p>
-<p class="venue" dir="auto">{event.venue}.</p>
-
-<style>
-.time,
-.venue {
-  margin-block: var(--space-2);
-}
-</style>
+<p class="my-2" dir="auto">{event.venue}.</p>

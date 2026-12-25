@@ -33,7 +33,7 @@ const currentPath = $derived(page.url.pathname + page.url.search);
 </svelte:head>
 
 <main class="root">
-  <nav class="languages">
+  <nav class="flex flex-wrap gap-4 mbe-4">
     {#each locales as locale (locale)}
       {#if locale === getLocale()}
         <span lang={locale} dir="auto" aria-current="true">
@@ -60,12 +60,5 @@ const currentPath = $derived(page.url.pathname + page.url.search);
   max-width: 50rem;
   margin-inline: auto;
   padding: clamp(var(--space-8), 5vw, var(--space-12)) var(--space-4);
-}
-
-.languages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-block-end: var(--space-4);
 }
 </style>
