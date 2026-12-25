@@ -1,6 +1,10 @@
 @import "./tokens.css";
 @import "tailwindcss/utilities.css" layer(utilities);
 
+@theme {
+  --breakpoint-wide: 40rem;
+}
+
 @theme inline {
   --spacing-0: 0px;
   --spacing-1: var(--space-1);

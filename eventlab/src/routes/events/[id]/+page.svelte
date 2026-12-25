@@ -49,14 +49,17 @@ const registrationState = new RegistrationState(openedEvent.id, {
 
 <Heading as="h1" size="xl" dir="auto">{event.title}</Heading>
 
-<p class="organizer">
+<p class="my-2">
   {m.organizer_label()} <bdi>{event.organizationName}</bdi>
 </p>
 
-<p class="description" dir="auto">{event.description}</p>
+<p class="description my-2" dir="auto">{event.description}</p>
 
 <Card --card-margin-start="var(--space-8)">
-  <section class="details" aria-label={m.event_details_label()}>
+  <section
+    class="grid grid-cols-1 gap-6 wide:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+    aria-label={m.event_details_label()}
+  >
     <div>
       <Heading as="h2" size="sm">{m.event_time_and_place()}</Heading>
       <EventTimeAndPlace {event} />
@@ -64,8 +67,8 @@ const registrationState = new RegistrationState(openedEvent.id, {
 
     <div>
       <Heading as="h2" size="sm">{m.event_participation()}</Heading>
-      <p class="seats">{m.event_capacity_label()} {event.capacity}</p>
-      <p class="seats" aria-live="polite">
+      <p class="my-2">{m.event_capacity_label()} {event.capacity}</p>
+      <p class="my-2" aria-live="polite">
         {m.event_available_seats({ count: event.availableSeats })}
       </p>
     </div>
@@ -91,23 +94,6 @@ const registrationState = new RegistrationState(openedEvent.id, {
 <style>
 .description {
   max-width: 65ch;
-  margin-block: var(--space-2);
   font-size: 1.125rem;
-}
-
-.details {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.organizer,
-.seats {
-  margin-block: var(--space-2);
-}
-
-@media (min-width: 40rem) {
-  .details {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  }
 }
 </style>

@@ -92,7 +92,9 @@ Use border-box sizing so declared widths include padding and borders.
 The page has a maximum outer width of 50rem, including 1rem side padding.
 Page vertical padding scales from 2rem to 3rem with the viewport width.
 Allow long email addresses and registration identifiers to wrap.
-Event details use one column on narrow screens and two from 40rem.
+Event details stack in one column below the `wide` breakpoint (40rem).
+From `wide` up, time and location take 60% of the space after the gap,
+and participation details take the remaining 40%. Follow the document direction.
 Cards use responsive padding between 1rem and 1.5rem.
 
 ## Interaction states
