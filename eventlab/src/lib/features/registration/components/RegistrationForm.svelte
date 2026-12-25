@@ -2,6 +2,7 @@
 import { m } from "#lib/paraglide/messages.js";
 import Button from "#lib/shared/ui/Button.svelte";
 import Notice from "#lib/shared/ui/Notice.svelte";
+import TextField from "#lib/shared/ui/TextField.svelte";
 import type { RegistrationRequest } from "../types.ts";
 
 type Props = {
@@ -35,34 +36,30 @@ async function handleSubmit(e: SubmitEvent) {
 >
   <h2 id="registration-heading">{m.registration_heading()}</h2>
 
-  <label>
-    {m.registration_name_label()}
-    <input
-      name="name"
-      autocomplete="name"
-      dir="auto"
-      bind:value={name}
-      required
-      pattern=".*\S.*"
-      title={m.registration_name_hint()}
-      disabled={submitting}
-      maxlength={100}
-    >
-  </label>
+  <TextField
+    label={m.registration_name_label()}
+    name="name"
+    autocomplete="name"
+    dir="auto"
+    bind:value={name}
+    required
+    pattern=".*\S.*"
+    title={m.registration_name_hint()}
+    disabled={submitting}
+    maxlength={100}
+  />
 
-  <label>
-    {m.registration_email_label()}
-    <input
-      type="email"
-      name="email"
-      autocomplete="email"
-      dir="ltr"
-      bind:value={email}
-      required
-      disabled={submitting}
-      maxlength={254}
-    >
-  </label>
+  <TextField
+    label={m.registration_email_label()}
+    type="email"
+    name="email"
+    autocomplete="email"
+    dir="ltr"
+    bind:value={email}
+    required
+    disabled={submitting}
+    maxlength={254}
+  />
 
   {#if registrationError}
     <Notice
@@ -91,27 +88,5 @@ h2 {
   margin: 0;
   font-size: var(--font-size-heading-lg);
   line-height: var(--line-height-heading-lg);
-}
-
-label {
-  display: grid;
-  gap: var(--space-2);
-  font-weight: 600;
-}
-
-input {
-  min-width: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 400;
-}
-
-input:disabled {
-  background: var(--color-background);
-  cursor: not-allowed;
 }
 </style>

@@ -57,6 +57,9 @@ Use `variant="secondary"` for secondary actions with a neutral surface and borde
 Buttons default to `type="button"`. Use `type="submit"` to submit a form.
 Both variants define hover, active, keyboard focus, and disabled states.
 Hover styles apply only when the device supports hovering.
+`TextField` pairs a visible label with a native text or email input.
+Use `bind:value` to update the form's value. The form supplies validation rules,
+autofill hints, text direction, and the disabled state.
 Global `.card` styles define shared surfaces for details, forms, and confirmation.
 `Notice` uses `info` (default), `warning`, or `error` for presentation.
 Choose the announcement role independently: `status` for routine updates,
