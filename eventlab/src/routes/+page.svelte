@@ -2,6 +2,8 @@
 import EventTimeAndPlace from "#lib/features/event/components/EventTimeAndPlace.svelte";
 import { m } from "#lib/paraglide/messages.js";
 import { localizeHref } from "#lib/paraglide/runtime.js";
+import Card from "#lib/shared/ui/Card.svelte";
+import Heading from "#lib/shared/ui/Heading.svelte";
 import Notice from "#lib/shared/ui/Notice.svelte";
 import { resolve } from "$app/paths";
 import type { PageProps } from "./$types";
@@ -14,7 +16,7 @@ const { data }: PageProps = $props();
   <meta name="description" content={m.catalog_description()}>
 </svelte:head>
 
-<h1>{m.catalog_heading()}</h1>
+<Heading as="h1">{m.catalog_heading()}</Heading>
 
 {#if data.events.length === 0}
   <Notice --notice-margin="1em">
@@ -23,16 +25,18 @@ const { data }: PageProps = $props();
 {:else}
   <ul class="list">
     {#each data.events as event (event.id)}
-      <li class="card">
-        <h2 class="title">
-          <a href={localizeHref(resolve("/events/[id]", { id: event.id }))}>
-            <bdi>{event.title}</bdi>
-          </a>
-        </h2>
-        <p class="organizer">
-          {m.organizer_label()} <bdi>{event.organizationName}</bdi>
-        </p>
-        <EventTimeAndPlace {event} />
+      <li>
+        <Card>
+          <Heading as="h2" size="md">
+            <a href={localizeHref(resolve("/events/[id]", { id: event.id }))}>
+              <bdi>{event.title}</bdi>
+            </a>
+          </Heading>
+          <p class="organizer">
+            {m.organizer_label()} <bdi>{event.organizationName}</bdi>
+          </p>
+          <EventTimeAndPlace {event} />
+        </Card>
       </li>
     {/each}
   </ul>
@@ -48,10 +52,5 @@ const { data }: PageProps = $props();
 
 .organizer {
   margin-block: var(--space-2);
-}
-
-.title {
-  margin-block: 0 var(--space-2);
-  font-size: 1.25rem;
 }
 </style>

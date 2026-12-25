@@ -60,7 +60,10 @@ Hover styles apply only when the device supports hovering.
 `TextField` pairs a visible label with a native text or email input.
 Use `bind:value` to update the form's value. The form supplies validation rules,
 autofill hints, text direction, and the disabled state.
-Global `.card` styles define shared surfaces for details, forms, and confirmation.
+`Card` provides the default surface or a `success` variant for confirmation.
+Keep list items, sections, and forms as native elements.
+`Heading` uses `as` for the document hierarchy (`h1` or `h2`) and `size` for
+typography (`sm`, `md`, `lg`, or `xl`). Omit `size` for browser defaults.
 `Notice` uses `info` (default), `warning`, or `error` for presentation.
 Choose the announcement role independently: `status` for routine updates,
 `alert` for urgent messages, and no role for static text.

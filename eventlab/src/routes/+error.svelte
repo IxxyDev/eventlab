@@ -2,6 +2,7 @@
 import { m } from "#lib/paraglide/messages.js";
 import { localizeHref } from "#lib/paraglide/runtime.js";
 import Button from "#lib/shared/ui/Button.svelte";
+import Heading from "#lib/shared/ui/Heading.svelte";
 import Notice from "#lib/shared/ui/Notice.svelte";
 import { refreshAll } from "$app/navigation";
 import { resolve } from "$app/paths";
@@ -28,7 +29,7 @@ type RetryStatus = "idle" | "retrying" | "failed";
 
 <a href={localizeHref(resolve("/"))}>{m.catalog_link()}</a>
 
-<h1>{title}</h1>
+<Heading as="h1">{title}</Heading>
 
 {#if isNotFound}
   <p>{m.page_not_found_hint()}</p>
