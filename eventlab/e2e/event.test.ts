@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("should open the selected event from the catalog", async ({ page }) => {
@@ -37,6 +38,19 @@ test("should switch the current event from Russian to Arabic", async ({
     }),
   ).toBeVisible();
 });
+
+for (const path of ["/", "/ar"]) {
+  test(`should have no accessibility violations in the catalog at ${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await page.getByRole("heading", { level: 1 }).waitFor();
+
+    const results = await new AxeBuilder({ page }).analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+}
 
 test.describe("server responses", () => {
   test.use({ javaScriptEnabled: false });
