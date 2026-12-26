@@ -62,5 +62,9 @@
   "registration_access_not_removed": "הדפדפן לא הצליח להסיר את מפתח הגישה השמור.",
   "registration_saved_unavailable": "ההרשמה השמורה אינה זמינה: היא אינה קיימת או שמפתח הגישה כבר אינו תקף.",
   "registration_restore_failed": "לא היה אפשר לשחזר את ההרשמה. מפתח הגישה השמור לא הוסר.",
-  "registration_saved_unreadable": "לא היה אפשר לקרוא את ההרשמה השמורה. אם לא נרשמת, אפשר להתעלם מההודעה הזו."
+  "registration_saved_unreadable": "לא היה אפשר לקרוא את ההרשמה השמורה. אם לא נרשמת, אפשר להתעלם מההודעה הזו.",
+  "theme_label": "ערכת נושא",
+  "theme_system": "לפי הגדרות המערכת",
+  "theme_light": "בהירה",
+  "theme_dark": "כהה"
 }

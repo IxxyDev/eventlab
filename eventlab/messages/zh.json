@@ -52,5 +52,9 @@
   "registration_access_not_removed": "浏览器未能移除保存的访问密钥。",
   "registration_saved_unavailable": "保存的报名不可用：报名不存在，或访问密钥已失效。",
   "registration_restore_failed": "无法恢复报名。已保存的访问密钥未被移除。",
-  "registration_saved_unreadable": "无法读取已保存的报名。如果你没有报名，可以忽略此提示。"
+  "registration_saved_unreadable": "无法读取已保存的报名。如果你没有报名，可以忽略此提示。",
+  "theme_label": "主题",
+  "theme_system": "跟随系统",
+  "theme_light": "浅色",
+  "theme_dark": "深色"
 }

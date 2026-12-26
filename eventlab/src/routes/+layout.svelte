@@ -2,10 +2,11 @@
 import favicon from "#lib/assets/favicon.svg";
 import "#lib/styles/global.css";
 import { getLocale, locales, localizeHref } from "#lib/paraglide/runtime.js";
+import ThemePicker from "#lib/shared/ui/ThemePicker.svelte";
 import { page } from "$app/state";
 import type { LayoutProps } from "./$types";
 
-let { children }: LayoutProps = $props();
+let { children, data }: LayoutProps = $props();
 const languageNames = {
   ru: "Русский",
   en: "English",
@@ -52,6 +53,9 @@ const currentPath = $derived(page.url.pathname + page.url.search);
       {/if}
     {/each}
   </nav>
+  <div class="mbe-4">
+    <ThemePicker initialTheme={data.theme} />
+  </div>
   {@render children()}
 </main>
 

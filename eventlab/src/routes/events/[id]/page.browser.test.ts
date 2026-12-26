@@ -84,7 +84,11 @@ function mockFetch(...responses: RespondToRequest[]) {
 function renderComponent(event = createEvent()) {
   render(Page, {
     params: { id: event.id },
-    data: { event, canonicalUrl: `http://localhost:5173/events/${event.id}` },
+    data: {
+      event,
+      canonicalUrl: `http://localhost:5173/events/${event.id}`,
+      theme: "system",
+    },
   });
 }
 

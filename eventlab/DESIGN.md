@@ -8,7 +8,7 @@ Scope: the event page and registration flow.
 ## Brand
 
 A calm, clear, and friendly interface.
-A light background, green accents, and minimal decoration.
+Neutral backgrounds, green accents, and minimal decoration.
 Avoid unnecessary gradients, shadows, and animations.
 
 ## Product goals
@@ -38,13 +38,23 @@ Use shared styling rules for recurring elements.
 
 Typography: system font, 1rem body text, and 1.6 line height.
 Headings: responsive sizes and a simple hierarchy.
-Colors: background #f5f5f2, surface #ffffff, text #202622.
-Primary action: #285c3a with #ffffff text.
-Focus: #326fc1.
+Use semantic color tokens from `src/lib/styles/tokens.css` for both themes.
 Spacing scale: 4, 8, 12, 16, 24, 32, 48, and 64px.
 Implement values using rem units and CSS custom properties.
 Corner radii: 8px for controls and 16px for cards.
 Decorative imagery and animations are not needed yet.
+
+## Themes
+
+`ThemePicker` offers System (default), Light, and Dark on every page.
+System follows the device, including changes while the page is open.
+Store the preference, not the resolved color, in the `theme` cookie for one year.
+Missing or unrecognized values fall back to System.
+
+The server sets `data-theme` on the root element, provides an early
+`color-scheme` hint, and selects the matching option before hydration.
+The picker updates the root attribute and cookie without reloading the page.
+Use `light-dark()` in the palette, not theme-specific branches in components.
 
 ## Components
 
@@ -79,7 +89,7 @@ Provide visible focus and keyboard access to every action.
 Give fields visible labels.
 Explain errors with text, not color alone.
 Target an interactive element size of at least 44px.
-Inputs and buttons have a minimum height of 2.75rem (44px at a 16px root size).
+Inputs, selects, and buttons have a minimum height of 2.75rem (44px at a 16px root size).
 Respect the reduced motion preference.
 
 ## Responsive behavior
@@ -107,7 +117,7 @@ Keep registration confirmation independent of seat count refreshes.
 
 ## Content voice
 
-Use Russian for interface copy, with short and specific messages.
+Use short, specific messages in the selected language. English is the default.
 Explain what happened and which action is available.
 Do not expose internal HTTP codes or exceptions to users.
 
@@ -122,7 +132,5 @@ Keep component styles and interaction states in scoped Svelte CSS.
 
 ## Open questions
 
-- [ ] Is a dark theme needed? Owner: the user.
-  Design the light theme for now.
 - [ ] Are event photographs needed? Owner: the user.
   Build the composition around text for now.

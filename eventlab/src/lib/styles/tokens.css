@@ -1,26 +1,26 @@
 :root {
-  --color-background: #f5f5f2;
-  --color-surface: #ffffff;
-  --color-text: #202622;
-  --color-primary: #285c3a;
-  --color-primary-hover: #204b30;
-  --color-primary-active: #193d27;
-  --color-on-primary: #ffffff;
-  --color-secondary-hover: #e8eee7;
-  --color-secondary-active: #dce2da;
-  --color-focus: #326fc1;
-  --color-text-muted: #47644e;
-  --color-border: #dce2da;
-  --color-control-border: #89968b;
-  --color-error: #8c2525;
-  --color-error-background: #fff0ed;
-  --color-error-border: #d9a09b;
-  --color-warning: #704b12;
-  --color-warning-background: #fff7e6;
-  --color-warning-border: #d4b775;
-  --color-success: #245332;
-  --color-success-background: #edf6ee;
-  --color-success-border: #8eaf93;
+  --color-background: light-dark(#f5f5f2, #121714);
+  --color-surface: light-dark(#ffffff, #1c2520);
+  --color-text: light-dark(#202622, #edf5ef);
+  --color-primary: light-dark(#285c3a, #91d6a5);
+  --color-primary-hover: light-dark(#204b30, #a6e5b7);
+  --color-primary-active: light-dark(#193d27, #79c590);
+  --color-on-primary: light-dark(#ffffff, #102417);
+  --color-secondary-hover: light-dark(#e8eee7, #28382f);
+  --color-secondary-active: light-dark(#dce2da, #35483c);
+  --color-focus: light-dark(#326fc1, #95bfff);
+  --color-text-muted: light-dark(#47644e, #b1c9b8);
+  --color-border: light-dark(#dce2da, #425248);
+  --color-control-border: light-dark(#89968b, #8a9e90);
+  --color-error: light-dark(#8c2525, #ffb4ad);
+  --color-error-background: light-dark(#fff0ed, #3a2020);
+  --color-error-border: light-dark(#d9a09b, #a95f5c);
+  --color-warning: light-dark(#704b12, #ffda92);
+  --color-warning-background: light-dark(#fff7e6, #352a16);
+  --color-warning-border: light-dark(#d4b775, #a18348);
+  --color-success: light-dark(#245332, #abe9b9);
+  --color-success-background: light-dark(#edf6ee, #173424);
+  --color-success-border: light-dark(#8eaf93, #528b65);
 
   --font-body: system-ui, sans-serif;
 

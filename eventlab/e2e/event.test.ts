@@ -41,6 +41,23 @@ test("should switch the current event from Russian to Arabic", async ({
 test.describe("server responses", () => {
   test.use({ javaScriptEnabled: false });
 
+  test("should render the saved dark theme without JavaScript", async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([
+      { name: "theme", value: "dark", url: new URL("/", baseURL).href },
+    ]);
+
+    await page.goto("/");
+
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue(
+      "dark",
+    );
+  });
+
   for (const { path, heading } of [
     { path: "/", heading: "Events" },
     { path: "/ru", heading: "Мероприятия" },

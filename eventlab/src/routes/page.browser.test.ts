@@ -41,7 +41,7 @@ describe("Catalog page", () => {
 });
 
 function renderComponent(events: EventDetails[]) {
-  render(Page, { params: {}, data: { events } });
+  render(Page, { params: {}, data: { events, theme: "system" } });
 }
 
 function createEvent({
