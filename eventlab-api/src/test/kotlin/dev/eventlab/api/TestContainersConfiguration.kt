@@ -10,5 +10,5 @@ class TestContainersConfiguration {
   @Bean
   @ServiceConnection
   fun postgresContainer(): PostgreSQLContainer =
-    PostgreSQLContainer("postgres:18.6-trixie")
+    PostgreSQLContainer("postgres:18.7-trixie")
 }

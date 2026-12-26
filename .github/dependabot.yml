@@ -20,10 +20,6 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
-    ignore:
-      # @sveltejs/kit and svelte-check do not support TypeScript 7 yet.
-      - dependency-name: typescript
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gradle
     directory: /eventlab-api

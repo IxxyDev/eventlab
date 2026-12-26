@@ -12,9 +12,13 @@ let { variant = "info", role, id, children }: Props = $props();
 </script>
 
 <p
-  class="notice"
-  class:notice--warning={variant === "warning"}
-  class:notice--error={variant === "error"}
+  class={[
+    "notice",
+    {
+      "notice--warning": variant === "warning",
+      "notice--error": variant === "error",
+    },
+  ]}
   {role}
   {id}
 >
