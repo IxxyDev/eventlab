@@ -28,9 +28,9 @@ test("should restore the registration after reload", async ({ page }) => {
 
   await page.reload();
 
-  await expect(
-    page.getByRole("heading", { name: "Вы зарегистрированы" }),
-  ).toBeVisible();
+  const heading = page.getByRole("heading", { name: "Вы зарегистрированы" });
+  await expect(heading).toBeVisible();
+  await expect(heading).not.toBeFocused();
   await expect(page.getByText(`Email: ${email}`)).toBeVisible();
 });
 
@@ -41,6 +41,9 @@ test("should show the form again after cancelling", async ({ page }) => {
 
   await expect(page.getByText("Регистрация отменена.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Записаться" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Запись на мероприятие" }),
+  ).toBeFocused();
 });
 
 test("should create one registration when the response is lost", async ({
@@ -226,8 +229,8 @@ test("should register using the keyboard", async ({ page }) => {
   ).toBeFocused();
   await page.keyboard.press("Enter");
 
-  await expect(
-    page.getByRole("heading", { name: "Вы зарегистрированы" }),
-  ).toBeVisible();
+  const heading = page.getByRole("heading", { name: "Вы зарегистрированы" });
+  await expect(heading).toBeVisible();
+  await expect(heading).toBeFocused();
   await expect(page.getByText(`Email: ${email}`)).toBeVisible();
 });

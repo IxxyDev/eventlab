@@ -54,7 +54,8 @@ select {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+h2[tabindex="-1"]:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }

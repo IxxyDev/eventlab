@@ -36,7 +36,12 @@ async function handleSubmit(e: SubmitEvent) {
     aria-labelledby="registration-heading"
     aria-describedby={registrationError ? "registration-error" : undefined}
   >
-    <Heading as="h2" size="lg" id="registration-heading">
+    <Heading
+      as="h2"
+      size="lg"
+      id="registration-heading"
+      tabindex={-1}
+    >
       {m.registration_heading()}
     </Heading>
 

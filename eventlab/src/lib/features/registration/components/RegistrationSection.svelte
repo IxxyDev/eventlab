@@ -17,6 +17,46 @@ const { registrationState, event }: Props = $props();
 onMount(() => {
   void registrationState.restore();
 });
+
+let wasRegistered: boolean | undefined;
+
+$effect(() => {
+  if (registrationState.restoreState.status !== "ready") {
+    wasRegistered = undefined;
+    return;
+  }
+
+  const isRegistered = registrationState.registration !== null;
+
+  if (
+    !isRegistered &&
+    (!event.registrationOpen || event.availableSeats === 0)
+  ) {
+    return;
+  }
+
+  const registrationChanged =
+    wasRegistered !== undefined && wasRegistered !== isRegistered;
+
+  wasRegistered = isRegistered;
+
+  if (!registrationChanged) {
+    return;
+  }
+
+  if (
+    document.activeElement !== document.body &&
+    document.activeElement !== document.documentElement
+  ) {
+    return;
+  }
+
+  const headingId = isRegistered
+    ? "registration-confirmation-heading"
+    : "registration-heading";
+
+  document.getElementById(headingId)?.focus();
+});
 </script>
 
 <p class="storage-note">

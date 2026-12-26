@@ -22,7 +22,13 @@ let { registration, cancelling, cancelError, onCancel }: Props = $props();
   aria-busy={cancelling}
   --card-margin-start="var(--space-8)"
 >
-  <Heading as="h2" size="lg" --heading-margin-end="var(--space-4)">
+  <Heading
+    as="h2"
+    size="lg"
+    id="registration-confirmation-heading"
+    tabindex={-1}
+    --heading-margin-end="var(--space-4)"
+  >
     {m.registration_confirmed_heading()}
   </Heading>
   <p>{m.registration_confirmed_name_label()} <bdi>{registration.name}</bdi></p>
