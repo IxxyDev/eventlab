@@ -28,9 +28,9 @@ test("should restore the registration after reload", async ({ page }) => {
 
   await page.reload();
 
-  await expect(
-    page.getByRole("heading", { name: "Вы зарегистрированы" }),
-  ).toBeVisible();
+  const heading = page.getByRole("heading", { name: "Вы зарегистрированы" });
+  await expect(heading).toBeVisible();
+  await expect(heading).not.toBeFocused();
   await expect(page.getByText(`Email: ${email}`)).toBeVisible();
 });
 
@@ -41,6 +41,9 @@ test("should show the form again after cancelling", async ({ page }) => {
 
   await expect(page.getByText("Регистрация отменена.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Записаться" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Запись на мероприятие" }),
+  ).toBeFocused();
 });
 
 test("should create one registration when the response is lost", async ({
@@ -73,16 +76,42 @@ test("should create one registration when the response is lost", async ({
   ).toBeVisible();
 });
 
-test("should have no accessibility violations on the registration form", async ({
-  page,
-}) => {
-  await page.goto("/ru/events/sound-workshop");
-  await page.getByRole("button", { name: "Записаться" }).waitFor();
+for (const theme of ["light", "dark"]) {
+  test.describe(`${theme} theme`, () => {
+    test.beforeEach(async ({ context, baseURL }) => {
+      await context.addCookies([
+        {
+          name: "theme",
+          value: theme,
+          url: new URL("/", baseURL).href,
+        },
+      ]);
+    });
 
-  const results = await new AxeBuilder({ page }).analyze();
+    test("should have no accessibility violations on the registration form", async ({
+      page,
+    }) => {
+      await page.goto("/ru/events/sound-workshop");
+      await page.getByRole("button", { name: "Записаться" }).waitFor();
+      await expect(page.locator("html")).toHaveCSS("color-scheme", theme);
 
-  expect(results.violations).toEqual([]);
-});
+      const results = await new AxeBuilder({ page }).analyze();
+
+      expect(results.violations).toEqual([]);
+    });
+
+    test("should have no accessibility violations after registration", async ({
+      page,
+    }) => {
+      await register(page, "sound-workshop");
+      await expect(page.locator("html")).toHaveCSS("color-scheme", theme);
+
+      const results = await new AxeBuilder({ page }).analyze();
+
+      expect(results.violations).toEqual([]);
+    });
+  });
+}
 
 test("should register for another event with the same email", async ({
   page,
@@ -178,4 +207,47 @@ test("should keep the email left to right when registering in Arabic", async ({
   const confirmedEmail = page.getByText(email, { exact: true });
   await expect(confirmedEmail).toBeVisible();
   await expect(confirmedEmail).toHaveCSS("direction", "ltr");
+});
+
+test("should keep focus on the catalog link when registration completes", async ({
+  page,
+}) => {
+  const link = page.getByRole("link", { name: "Все мероприятия" });
+  await page.route(
+    "**/api/events/sound-workshop/registrations",
+    async (route) => {
+      if (route.request().method() === "POST") {
+        await link.focus();
+      }
+      await route.continue();
+    },
+  );
+
+  await register(page, "sound-workshop");
+
+  await expect(link).toBeFocused();
+});
+
+test("should register using the keyboard", async ({ page }) => {
+  const email = `e2e-${crypto.randomUUID()}@example.com`;
+  await page.goto("/ru/events/sound-workshop");
+  await page.getByRole("textbox", { name: "Имя" }).waitFor();
+  await page.getByRole("link", { name: "Все мероприятия" }).focus();
+
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("textbox", { name: "Имя" })).toBeFocused();
+  await page.keyboard.insertText("Анна");
+
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("textbox", { name: "Email" })).toBeFocused();
+  await page.keyboard.insertText(email);
+
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Записаться" })).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  const heading = page.getByRole("heading", { name: "Вы зарегистрированы" });
+  await expect(heading).toBeVisible();
+  await expect(heading).toBeFocused();
+  await expect(page.getByText(`Email: ${email}`)).toBeVisible();
 });

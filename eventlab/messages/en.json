@@ -61,5 +61,9 @@
   "registration_access_not_removed": "The browser couldn't remove the saved access key.",
   "registration_saved_unavailable": "The saved registration is unavailable: it no longer exists or the access key is no longer valid.",
   "registration_restore_failed": "Could not restore your registration. The saved access key was not removed.",
-  "registration_saved_unreadable": "Could not read the saved registration. If you haven't registered, you can ignore this warning."
+  "registration_saved_unreadable": "Could not read the saved registration. If you haven't registered, you can ignore this warning.",
+  "theme_label": "Theme",
+  "theme_system": "System",
+  "theme_light": "Light",
+  "theme_dark": "Dark"
 }

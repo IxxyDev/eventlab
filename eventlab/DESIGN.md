@@ -8,7 +8,7 @@ Scope: the event page and registration flow.
 ## Brand
 
 A calm, clear, and friendly interface.
-A light background, green accents, and minimal decoration.
+Neutral backgrounds, green accents, and minimal decoration.
 Avoid unnecessary gradients, shadows, and animations.
 
 ## Product goals
@@ -38,13 +38,24 @@ Use shared styling rules for recurring elements.
 
 Typography: system font, 1rem body text, and 1.6 line height.
 Headings: responsive sizes and a simple hierarchy.
-Colors: background #f5f5f2, surface #ffffff, text #202622.
-Primary action: #285c3a with #ffffff text.
-Focus: #326fc1.
+Use semantic color tokens from `src/lib/styles/tokens.css` for both themes.
 Spacing scale: 4, 8, 12, 16, 24, 32, 48, and 64px.
 Implement values using rem units and CSS custom properties.
 Corner radii: 8px for controls and 16px for cards.
 Decorative imagery and animations are not needed yet.
+
+## Themes
+
+`ThemePicker` offers System (default), Light, and Dark on every page.
+System follows the device, including changes while the page is open.
+Store the preference, not the resolved color, in the `theme` cookie for one year.
+Missing or unrecognized values fall back to System.
+
+The server sets `data-theme` on the root element, provides an early
+`color-scheme` hint, and selects the matching option before hydration.
+The picker stays disabled until hydration so an early selection cannot be lost.
+Once enabled, it updates the root attribute and cookie without reloading the page.
+Use `light-dark()` in the palette, not theme-specific branches in components.
 
 ## Components
 
@@ -52,13 +63,23 @@ RegistrationForm: fields, user input, and submission of entered data.
 RegistrationConfirmation: presentation of a confirmed registration.
 Page: requests, registration recovery, and flow orchestration.
 Shared design values belong in global CSS.
-Native buttons share the global `.button` class for primary actions.
-Retry actions use `.button.button--secondary` with a neutral surface and border.
+`Button` renders a native HTML button and defaults to the `primary` variant.
+Use `variant="secondary"` for secondary actions with a neutral surface and border.
+Buttons default to `type="button"`. Use `type="submit"` to submit a form.
 Both variants define hover, active, keyboard focus, and disabled states.
 Hover styles apply only when the device supports hovering.
-Global `.card` styles define shared surfaces for details, forms, and confirmation.
-Global `.notice` styles distinguish progress, errors, and warnings with text
-and color. Confirmation uses a success surface and an explicit heading.
+`TextField` pairs a visible label with a native text or email input.
+Use `bind:value` to update the form's value. The form supplies validation rules,
+autofill hints, text direction, and the disabled state.
+`Card` provides the default surface or a `success` variant for confirmation.
+Keep list items, sections, and forms as native elements.
+`Heading` uses `as` for the document hierarchy (`h1` or `h2`) and `size` for
+typography (`sm`, `md`, `lg`, or `xl`). Omit `size` for browser defaults.
+`Notice` uses `info` (default), `warning`, or `error` for presentation.
+Choose the announcement role independently: `status` for routine updates,
+`alert` for urgent messages, and no role for static text.
+Use `id` to associate an error with its form via `aria-describedby`.
+Confirmation uses a success surface and an explicit heading.
 The registration form has a visible heading and an accessible name.
 
 ## Accessibility
@@ -69,7 +90,7 @@ Provide visible focus and keyboard access to every action.
 Give fields visible labels.
 Explain errors with text, not color alone.
 Target an interactive element size of at least 44px.
-Inputs and buttons have a minimum height of 2.75rem (44px at a 16px root size).
+Inputs, selects, and buttons have a minimum height of 2.75rem (44px at a 16px root size).
 Respect the reduced motion preference.
 
 ## Responsive behavior
@@ -82,7 +103,9 @@ Use border-box sizing so declared widths include padding and borders.
 The page has a maximum outer width of 50rem, including 1rem side padding.
 Page vertical padding scales from 2rem to 3rem with the viewport width.
 Allow long email addresses and registration identifiers to wrap.
-Event details use one column on narrow screens and two from 40rem.
+Event details stack in one column below the `wide` breakpoint (40rem).
+From `wide` up, time and location take 60% of the space after the gap,
+and participation details take the remaining 40%. Follow the document direction.
 Cards use responsive padding between 1rem and 1.5rem.
 
 ## Interaction states
@@ -95,18 +118,20 @@ Keep registration confirmation independent of seat count refreshes.
 
 ## Content voice
 
-Use Russian for interface copy, with short and specific messages.
+Use short, specific messages in the selected language. English is the default.
 Explain what happened and which action is available.
 Do not expose internal HTTP codes or exceptions to users.
 
 ## Implementation constraints
 
-Svelte 5, TypeScript, and plain CSS.
-No new UI libraries at this stage.
+Build components with Svelte 5 and TypeScript, without a third-party UI kit.
+Use Tailwind CSS 4 utilities for simple layouts and spacing.
+Map spacing utilities to EventLab tokens in `global.css` with `@theme inline`.
+Import utilities only, without Preflight or the default theme, to preserve
+existing base styles and browser defaults.
+Keep component styles and interaction states in scoped Svelte CSS.
 
 ## Open questions
 
-- [ ] Is a dark theme needed? Owner: the user.
-  Design the light theme for now.
 - [ ] Are event photographs needed? Owner: the user.
   Build the composition around text for now.

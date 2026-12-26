@@ -9,6 +9,10 @@ import * as registrationApi from "#lib/features/registration/registration-api.ts
 import { RegistrationState } from "#lib/features/registration/registration-state.svelte.ts";
 import { m } from "#lib/paraglide/messages.js";
 import { localizeHref } from "#lib/paraglide/runtime.js";
+import Button from "#lib/shared/ui/Button.svelte";
+import Card from "#lib/shared/ui/Card.svelte";
+import Heading from "#lib/shared/ui/Heading.svelte";
+import Notice from "#lib/shared/ui/Notice.svelte";
 import { asset, resolve } from "$app/paths";
 import type { PageProps } from "./$types";
 
@@ -43,79 +47,53 @@ const registrationState = new RegistrationState(openedEvent.id, {
 
 <a href={localizeHref(resolve("/"))}>{m.catalog_link()}</a>
 
-<h1 class="title" dir="auto">{event.title}</h1>
+<Heading as="h1" size="xl" dir="auto">{event.title}</Heading>
 
-<p class="organizer">
+<p class="my-2">
   {m.organizer_label()} <bdi>{event.organizationName}</bdi>
 </p>
 
-<p class="description" dir="auto">{event.description}</p>
+<p class="description my-2" dir="auto">{event.description}</p>
 
-<section class="details card" aria-label={m.event_details_label()}>
-  <div>
-    <h2 class="heading">{m.event_time_and_place()}</h2>
-    <EventTimeAndPlace {event} />
-  </div>
+<Card --card-margin-start="var(--space-8)">
+  <section
+    class="grid grid-cols-1 gap-6 wide:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+    aria-label={m.event_details_label()}
+  >
+    <div>
+      <Heading as="h2" size="sm">{m.event_time_and_place()}</Heading>
+      <EventTimeAndPlace {event} />
+    </div>
 
-  <div>
-    <h2 class="heading">{m.event_participation()}</h2>
-    <p class="seats">{m.event_capacity_label()} {event.capacity}</p>
-    <p class="seats" aria-live="polite">
-      {m.event_available_seats({ count: event.availableSeats })}
-    </p>
-  </div>
-</section>
+    <div>
+      <Heading as="h2" size="sm">{m.event_participation()}</Heading>
+      <p class="my-2">{m.event_capacity_label()} {event.capacity}</p>
+      <p class="my-2" aria-live="polite">
+        {m.event_available_seats({ count: event.availableSeats })}
+      </p>
+    </div>
+  </section>
+</Card>
 
 {#if eventState.refreshing}
-  <p class="notice" role="status">{m.event_refreshing_seats()}</p>
+  <Notice role="status">
+    {m.event_refreshing_seats()}
+  </Notice>
 {:else if eventState.refreshFailed}
-  <p class="notice notice--warning" role="alert">
+  <Notice variant="warning" role="alert">
     {m.event_refresh_seats_failed()}
-  </p>
-  <button
-    class="button button--secondary"
-    type="button"
-    onclick={() => eventState.refresh()}
-  >
+  </Notice>
+
+  <Button variant="secondary" onclick={() => eventState.refresh()}>
     {m.event_refresh_seats()}
-  </button>
+  </Button>
 {/if}
 
 <RegistrationSection {registrationState} {event} />
 
 <style>
-.title {
-  margin-block: var(--space-4) var(--space-6);
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  line-height: 1.1;
-}
-
 .description {
   max-width: 65ch;
-  margin-block: var(--space-2);
   font-size: 1.125rem;
-}
-
-.details {
-  display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-8);
-}
-
-.heading {
-  margin-block: 0 var(--space-2);
-  font-size: 1.125rem;
-}
-
-.organizer,
-.seats,
-.notice {
-  margin-block: var(--space-2);
-}
-
-@media (min-width: 40rem) {
-  .details {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  }
 }
 </style>

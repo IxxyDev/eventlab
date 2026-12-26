@@ -1,6 +1,8 @@
 <script lang="ts">
 import { onMount } from "svelte";
 import { m } from "#lib/paraglide/messages.js";
+import Button from "#lib/shared/ui/Button.svelte";
+import Notice from "#lib/shared/ui/Notice.svelte";
 import type { RegistrationState } from "../registration-state.svelte.ts";
 import RegistrationConfirmation from "./RegistrationConfirmation.svelte";
 import RegistrationForm from "./RegistrationForm.svelte";
@@ -15,6 +17,46 @@ const { registrationState, event }: Props = $props();
 onMount(() => {
   void registrationState.restore();
 });
+
+let wasRegistered: boolean | undefined;
+
+$effect(() => {
+  if (registrationState.restoreState.status !== "ready") {
+    wasRegistered = undefined;
+    return;
+  }
+
+  const isRegistered = registrationState.registration !== null;
+
+  if (
+    !isRegistered &&
+    (!event.registrationOpen || event.availableSeats === 0)
+  ) {
+    return;
+  }
+
+  const registrationChanged =
+    wasRegistered !== undefined && wasRegistered !== isRegistered;
+
+  wasRegistered = isRegistered;
+
+  if (!registrationChanged) {
+    return;
+  }
+
+  if (
+    document.activeElement !== document.body &&
+    document.activeElement !== document.documentElement
+  ) {
+    return;
+  }
+
+  const headingId = isRegistered
+    ? "registration-confirmation-heading"
+    : "registration-heading";
+
+  document.getElementById(headingId)?.focus();
+});
 </script>
 
 <p class="storage-note">
@@ -22,29 +64,29 @@ onMount(() => {
 </p>
 
 {#if registrationState.cancelNotice}
-  <p class="notice" role="status">{registrationState.cancelNotice}</p>
+  <Notice role="status">
+    {registrationState.cancelNotice}
+  </Notice>
 {/if}
 
 {#if registrationState.storageWarning}
-  <p class="notice notice--warning" role="status">
+  <Notice variant="warning" role="status">
     {registrationState.storageWarning}
-  </p>
+  </Notice>
 {/if}
 
 {#if registrationState.restoreState.status === "loading"}
-  <p class="notice" role="status">{m.registration_checking()}</p>
+  <Notice role="status">
+    {m.registration_checking()}
+  </Notice>
 {:else if registrationState.restoreState.status === "error"}
-  <p class="notice notice--error" role="alert">
+  <Notice variant="error" role="alert">
     {registrationState.restoreState.message}
-  </p>
+  </Notice>
 
-  <button
-    class="button button--secondary"
-    type="button"
-    onclick={() => registrationState.restore()}
-  >
+  <Button variant="secondary" onclick={() => registrationState.restore()}>
     {m.registration_recheck()}
-  </button>
+  </Button>
 {:else if registrationState.registration}
   <RegistrationConfirmation
     registration={registrationState.registration}
@@ -53,13 +95,13 @@ onMount(() => {
     onCancel={() => registrationState.cancel()}
   />
 {:else if !event.registrationOpen}
-  <p class="notice" role="status">
+  <Notice role="status">
     {m.registration_closed()}
-  </p>
+  </Notice>
 {:else if event.availableSeats === 0}
-  <p class="notice" role="status">
+  <Notice role="status">
     {m.registration_sold_out()}
-  </p>
+  </Notice>
 {:else}
   <RegistrationForm
     submitting={registrationState.submitting}
@@ -73,9 +115,5 @@ onMount(() => {
   margin-block: var(--space-6);
   color: var(--color-text-muted);
   font-size: 0.875rem;
-}
-
-.notice {
-  margin-block: var(--space-2);
 }
 </style>

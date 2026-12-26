@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("should open the selected event from the catalog", async ({ page }) => {
@@ -38,8 +39,54 @@ test("should switch the current event from Russian to Arabic", async ({
   ).toBeVisible();
 });
 
+test("should apply the selected theme and keep it after reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const picker = page.getByRole("combobox", { name: "Theme" });
+  const root = page.locator("html");
+  await expect(picker).toHaveValue("system");
+
+  await picker.selectOption("dark");
+  await expect(root).toHaveCSS("color-scheme", "dark");
+  await page.reload();
+
+  await expect(picker).toHaveValue("dark");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+});
+
+for (const path of ["/", "/ar"]) {
+  test(`should have no accessibility violations in the catalog at ${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await page.getByRole("heading", { level: 1 }).waitFor();
+
+    const results = await new AxeBuilder({ page }).analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+}
+
 test.describe("server responses", () => {
   test.use({ javaScriptEnabled: false });
+
+  test("should render the saved dark theme without JavaScript", async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([
+      { name: "theme", value: "dark", url: new URL("/", baseURL).href },
+    ]);
+
+    await page.goto("/");
+
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const picker = page.getByRole("combobox", { name: "Theme" });
+    await expect(picker).toHaveValue("dark");
+    await expect(picker).toBeDisabled();
+  });
 
   for (const { path, heading } of [
     { path: "/", heading: "Events" },

@@ -11,6 +11,7 @@ node_modules
 /playwright-report
 /build
 /project.inlang/cache/
+/storybook-static
 
 # OS
 .DS_Store

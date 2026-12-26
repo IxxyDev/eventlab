@@ -1,5 +1,10 @@
 <script lang="ts">
 import { m } from "#lib/paraglide/messages.js";
+import Button from "#lib/shared/ui/Button.svelte";
+import Card from "#lib/shared/ui/Card.svelte";
+import Heading from "#lib/shared/ui/Heading.svelte";
+import Notice from "#lib/shared/ui/Notice.svelte";
+import TextField from "#lib/shared/ui/TextField.svelte";
 import type { RegistrationRequest } from "../types.ts";
 
 type Props = {
@@ -24,18 +29,19 @@ async function handleSubmit(e: SubmitEvent) {
 }
 </script>
 
-<form
-  class="card"
-  onsubmit={handleSubmit}
-  aria-busy={submitting}
-  aria-labelledby="registration-heading"
-  aria-describedby={registrationError ? "registration-error" : undefined}
->
-  <h2 id="registration-heading">{m.registration_heading()}</h2>
+<Card --card-margin-start="var(--space-8)">
+  <form
+    onsubmit={handleSubmit}
+    aria-busy={submitting}
+    aria-labelledby="registration-heading"
+    aria-describedby={registrationError ? "registration-error" : undefined}
+  >
+    <Heading as="h2" size="lg" id="registration-heading" tabindex={-1}>
+      {m.registration_heading()}
+    </Heading>
 
-  <label>
-    {m.registration_name_label()}
-    <input
+    <TextField
+      label={m.registration_name_label()}
       name="name"
       autocomplete="name"
       dir="auto"
@@ -45,12 +51,10 @@ async function handleSubmit(e: SubmitEvent) {
       title={m.registration_name_hint()}
       disabled={submitting}
       maxlength={100}
-    >
-  </label>
+    />
 
-  <label>
-    {m.registration_email_label()}
-    <input
+    <TextField
+      label={m.registration_email_label()}
       type="email"
       name="email"
       autocomplete="email"
@@ -59,61 +63,28 @@ async function handleSubmit(e: SubmitEvent) {
       required
       disabled={submitting}
       maxlength={254}
-    >
-  </label>
+    />
 
-  {#if registrationError}
-    <p id="registration-error" class="notice notice--error" role="alert">
-      {registrationError}
-    </p>
-  {/if}
+    {#if registrationError}
+      <Notice
+        variant="error"
+        role="alert"
+        id="registration-error"
+        --notice-margin="0"
+      >
+        {registrationError}
+      </Notice>
+    {/if}
 
-  <button class="button" type="submit" disabled={submitting}>
-    {submitting ? m.registration_submitting() : m.registration_submit()}
-  </button>
-</form>
+    <Button type="submit" disabled={submitting}>
+      {submitting ? m.registration_submitting() : m.registration_submit()}
+    </Button>
+  </form>
+</Card>
 
 <style>
-p {
-  margin: 0;
-}
-
 form {
   display: grid;
   gap: var(--space-4);
-  margin-top: var(--space-8);
-}
-
-h2 {
-  margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.3;
-}
-
-label {
-  display: grid;
-  gap: var(--space-2);
-  font-weight: 600;
-}
-
-input {
-  min-width: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 400;
-}
-
-input:disabled {
-  background: var(--color-background);
-  cursor: not-allowed;
-}
-
-input:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
 }
 </style>

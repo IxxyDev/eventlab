@@ -61,6 +61,9 @@ describe("RegistrationForm", () => {
     await expect
       .element(page.getByRole("textbox", { name: "Name" }))
       .toBeDisabled();
+    await expect
+      .element(page.getByRole("textbox", { name: "Email" }))
+      .toBeDisabled();
   });
 
   it("should announce the registration error", async () => {

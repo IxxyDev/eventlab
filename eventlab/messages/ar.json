@@ -65,5 +65,9 @@
   "registration_access_not_removed": "تعذّر على المتصفح إزالة مفتاح الوصول المحفوظ.",
   "registration_saved_unavailable": "التسجيل المحفوظ غير متاح: قد لا يكون موجودًا أو لم يعد مفتاح الوصول صالحًا.",
   "registration_restore_failed": "تعذّرت استعادة التسجيل. لم يُحذف مفتاح الوصول المحفوظ.",
-  "registration_saved_unreadable": "تعذّرت قراءة التسجيل المحفوظ. يمكنك تجاهل هذا التنبيه إذا لم تسجّل."
+  "registration_saved_unreadable": "تعذّرت قراءة التسجيل المحفوظ. يمكنك تجاهل هذا التنبيه إذا لم تسجّل.",
+  "theme_label": "المظهر",
+  "theme_system": "حسب النظام",
+  "theme_light": "فاتح",
+  "theme_dark": "داكن"
 }

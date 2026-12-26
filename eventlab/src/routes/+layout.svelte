@@ -2,10 +2,11 @@
 import favicon from "#lib/assets/favicon.svg";
 import "#lib/styles/global.css";
 import { getLocale, locales, localizeHref } from "#lib/paraglide/runtime.js";
+import ThemePicker from "#lib/shared/ui/ThemePicker.svelte";
 import { page } from "$app/state";
 import type { LayoutProps } from "./$types";
 
-let { children }: LayoutProps = $props();
+let { children, data }: LayoutProps = $props();
 const languageNames = {
   ru: "Русский",
   en: "English",
@@ -33,7 +34,7 @@ const currentPath = $derived(page.url.pathname + page.url.search);
 </svelte:head>
 
 <main class="root">
-  <nav class="languages">
+  <nav class="flex flex-wrap gap-4 mbe-4">
     {#each locales as locale (locale)}
       {#if locale === getLocale()}
         <span lang={locale} dir="auto" aria-current="true">
@@ -52,6 +53,9 @@ const currentPath = $derived(page.url.pathname + page.url.search);
       {/if}
     {/each}
   </nav>
+  <div class="mbe-4">
+    <ThemePicker initialTheme={data.theme} />
+  </div>
   {@render children()}
 </main>
 
@@ -60,12 +64,5 @@ const currentPath = $derived(page.url.pathname + page.url.search);
   max-width: 50rem;
   margin-inline: auto;
   padding: clamp(var(--space-8), 5vw, var(--space-12)) var(--space-4);
-}
-
-.languages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-block-end: var(--space-4);
 }
 </style>
