@@ -8,9 +8,7 @@ const { Story } = defineMeta({
 });
 </script>
 
-<Story name="Info">
-  Registration is closed.
-</Story>
+<Story name="Info"> Registration is closed. </Story>
 
 <Story name="Warning" args={{ variant: "warning" }}>
   Seat availability may be outdated.

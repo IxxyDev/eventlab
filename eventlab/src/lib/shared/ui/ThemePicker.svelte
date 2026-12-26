@@ -1,4 +1,5 @@
 <script lang="ts">
+import { onMount } from "svelte";
 import { m } from "#lib/paraglide/messages.js";
 import { parseTheme, type Theme } from "#lib/shared/theme.ts";
 
@@ -9,12 +10,18 @@ interface Props {
 let { initialTheme }: Props = $props();
 
 let theme = $derived(initialTheme);
+let ready = $state(false);
+
+onMount(() => {
+  ready = true;
+});
 
 function changeTheme(value: string) {
   theme = parseTheme(value);
 
   document.documentElement.dataset.theme = theme;
 
+  // biome-ignore lint/suspicious/noDocumentCookie: Save the allowlisted value synchronously before a language link can reload the page.
   document.cookie = `theme=${theme}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }
 </script>
@@ -23,6 +30,7 @@ function changeTheme(value: string) {
   {m.theme_label()}
 
   <select
+    disabled={!ready}
     value={theme}
     onchange={(event) => changeTheme(event.currentTarget.value)}
   >

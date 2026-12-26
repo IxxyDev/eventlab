@@ -39,6 +39,22 @@ test("should switch the current event from Russian to Arabic", async ({
   ).toBeVisible();
 });
 
+test("should apply the selected theme and keep it after reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const picker = page.getByRole("combobox", { name: "Theme" });
+  const root = page.locator("html");
+  await expect(picker).toHaveValue("system");
+
+  await picker.selectOption("dark");
+  await expect(root).toHaveCSS("color-scheme", "dark");
+  await page.reload();
+
+  await expect(picker).toHaveValue("dark");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+});
+
 for (const path of ["/", "/ar"]) {
   test(`should have no accessibility violations in the catalog at ${path}`, async ({
     page,
@@ -67,9 +83,9 @@ test.describe("server responses", () => {
     await page.goto("/");
 
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue(
-      "dark",
-    );
+    const picker = page.getByRole("combobox", { name: "Theme" });
+    await expect(picker).toHaveValue("dark");
+    await expect(picker).toBeDisabled();
   });
 
   for (const { path, heading } of [

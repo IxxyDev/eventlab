@@ -48,11 +48,7 @@ let { registration, cancelling, cancelError, onCancel }: Props = $props();
 {/if}
 
 <div class="actions">
-  <Button
-    variant="secondary"
-    disabled={cancelling}
-    onclick={onCancel}
-  >
+  <Button variant="secondary" disabled={cancelling} onclick={onCancel}>
     {cancelling ? m.registration_cancelling() : m.registration_cancel()}
   </Button>
 </div>

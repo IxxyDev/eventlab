@@ -40,10 +40,7 @@ type RetryStatus = "idle" | "retrying" | "failed";
     </Notice>
   {/if}
 
-  <Button
-    disabled={retryStatus === "retrying"}
-    onclick={retryLoading}
-  >
+  <Button disabled={retryStatus === "retrying"} onclick={retryLoading}>
     {retryStatus === "retrying" ? m.page_retrying() : m.page_retry()}
   </Button>
 {/if}

@@ -1,4 +1,5 @@
 import type { Theme } from "./lib/shared/theme.ts";
+
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
 declare global {
@@ -12,5 +13,3 @@ declare global {
     // interface Platform {}
   }
 }
-
-export {};

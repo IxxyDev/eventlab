@@ -53,7 +53,8 @@ Missing or unrecognized values fall back to System.
 
 The server sets `data-theme` on the root element, provides an early
 `color-scheme` hint, and selects the matching option before hydration.
-The picker updates the root attribute and cookie without reloading the page.
+The picker stays disabled until hydration so an early selection cannot be lost.
+Once enabled, it updates the root attribute and cookie without reloading the page.
 Use `light-dark()` in the palette, not theme-specific branches in components.
 
 ## Components

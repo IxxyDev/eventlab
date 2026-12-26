@@ -8,14 +8,8 @@ const { Story } = defineMeta({
 });
 </script>
 
-<Story name="Primary">
-  Register
-</Story>
+<Story name="Primary"> Register </Story>
 
-<Story name="Secondary" args={{ variant: "secondary" }}>
-  Cancel
-</Story>
+<Story name="Secondary" args={{ variant: "secondary" }}> Cancel </Story>
 
-<Story name="Disabled" args={{ disabled: true }}>
-  Registering...
-</Story>
+<Story name="Disabled" args={{ disabled: true }}> Registering... </Story>

@@ -8,12 +8,7 @@ interface Props extends HTMLAttributes<HTMLHeadingElement> {
   children: Snippet;
 }
 
-let {
-  as,
-  size,
-  children,
-  ...attributes
-}: Props = $props();
+let { as, size, children, ...attributes }: Props = $props();
 </script>
 
 <svelte:element this={as} data-size={size} {...attributes}>

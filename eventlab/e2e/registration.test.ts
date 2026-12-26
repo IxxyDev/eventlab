@@ -209,6 +209,25 @@ test("should keep the email left to right when registering in Arabic", async ({
   await expect(confirmedEmail).toHaveCSS("direction", "ltr");
 });
 
+test("should keep focus on the catalog link when registration completes", async ({
+  page,
+}) => {
+  const link = page.getByRole("link", { name: "Все мероприятия" });
+  await page.route(
+    "**/api/events/sound-workshop/registrations",
+    async (route) => {
+      if (route.request().method() === "POST") {
+        await link.focus();
+      }
+      await route.continue();
+    },
+  );
+
+  await register(page, "sound-workshop");
+
+  await expect(link).toBeFocused();
+});
+
 test("should register using the keyboard", async ({ page }) => {
   const email = `e2e-${crypto.randomUUID()}@example.com`;
   await page.goto("/ru/events/sound-workshop");
@@ -224,9 +243,7 @@ test("should register using the keyboard", async ({ page }) => {
   await page.keyboard.insertText(email);
 
   await page.keyboard.press("Tab");
-  await expect(
-    page.getByRole("button", { name: "Записаться" }),
-  ).toBeFocused();
+  await expect(page.getByRole("button", { name: "Записаться" })).toBeFocused();
   await page.keyboard.press("Enter");
 
   const heading = page.getByRole("heading", { name: "Вы зарегистрированы" });
