@@ -16,8 +16,7 @@ let {
 </script>
 
 <div
-  class={["card", className]}
-  class:card--success={variant === "success"}
+  class={["card", className, { "card--success": variant === "success" }]}
   {...attributes}
 >
   {@render children()}

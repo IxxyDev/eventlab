@@ -17,8 +17,11 @@ let {
 </script>
 
 <button
-  class={["button", className]}
-  class:button--secondary={variant === "secondary"}
+  class={[
+    "button",
+    className,
+    { "button--secondary": variant === "secondary" },
+  ]}
   {type}
   {...attributes}
 >
@@ -44,6 +47,11 @@ let {
   color: var(--color-text);
 }
 
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 @media (hover: hover) {
   .button:hover:not(:disabled) {
     background: var(--color-primary-hover);
@@ -60,10 +68,5 @@ let {
 
 .button--secondary:active:not(:disabled) {
   background: var(--color-secondary-active);
-}
-
-.button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 </style>
