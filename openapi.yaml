@@ -4,6 +4,38 @@ info:
   title: EventLab API
   version: 0.1.0
 
+paths:
+  /api/events:
+    get:
+      operationId: getEvents
+      responses:
+        "200":
+          description: Events ordered by start time
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EventResponse"
+  /api/events/{id}:
+    get:
+      operationId: getEvent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Event details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventResponse"
+        "404":
+          description: Event not found
+
 components:
   schemas:
     EventResponse:
