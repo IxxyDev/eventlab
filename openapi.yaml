@@ -1,0 +1,50 @@
+openapi: 3.1.0
+
+info:
+  title: EventLab API
+  version: 0.1.0
+
+components:
+  schemas:
+    EventResponse:
+      type: object
+      required:
+        - id
+        - organizationName
+        - title
+        - description
+        - startsAt
+        - endsAt
+        - timeZone
+        - venue
+        - capacity
+        - availableSeats
+        - registrationOpen
+      properties:
+        id:
+          type: string
+        organizationName:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        startsAt:
+          type: string
+          format: date-time
+        endsAt:
+          type: string
+          format: date-time
+        timeZone:
+          type: string
+        venue:
+          type: string
+        capacity:
+          type: integer
+          minimum: 1
+        availableSeats:
+          type: integer
+          minimum: 0
+        registrationOpen:
+          type: boolean
+          description: Whether the event has not started yet, regardless of available seats.
