@@ -80,6 +80,23 @@ components:
         registrationOpen:
           type: boolean
           description: Whether the event has not started yet, regardless of available seats.
+
+    RegistrationRequest:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          pattern: '\S'
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+
     RegistrationResponse:
       type: object
       required:
